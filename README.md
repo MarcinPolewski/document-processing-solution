@@ -4,7 +4,7 @@
 ## Usefull Commands 
 
 ### Run
-make run-ll
+make run-all
 
 ### Setup pre-commit hooks 
 make setup 
