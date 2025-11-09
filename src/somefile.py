@@ -1,1 +1,5 @@
-print('hello world')
+import pytesseract
+
+text = pytesseract.image_to_string('image.jpg')
+
+print(text)
