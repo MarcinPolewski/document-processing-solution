@@ -1,6 +1,11 @@
 from unstructured.partition.auto import partition
 from fastapi import FastAPI, UploadFile, File
 import uvicorn
+import io
+
+from logger import logging
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
@@ -9,16 +14,27 @@ def read_root():
     return {"status": "healthy"}
 
 @app.post("/process-document/")
-def process_document(file: UploadFile = File(...)):
+async def process_document(file: UploadFile = File(...)):
     if not file:
         return {"error": "No file uploaded"}
     
     print("starting document processing...")
     try:
-        elements = partition(filename='./test.pdf', languages=['pl'])
+        # Read the file content
+        file_content = await file.read()
+        
+        # Create a file-like object from the content
+        file_like = io.BytesIO(file_content)
+        
+        # Set the filename for the partition function
+        file_like.name = file.filename or "uploaded_file"
+        
+        elements = partition(file=file_like, languages=['pl'], include_page_breaks=True, strategy="hi_res", skip_infer_table_types=[])
         print("processed document elements:", elements)
-        return {"elements": [{"value": str(el)} for el in elements]}
+
+        return {"elements": [el.to_dict() for el in elements]}
     except Exception as e:
+        logger.error(f"Error processing document: {str(e)}")
         return {"error": str(e)}
 
 # elements = partition(filename='./image3.jpg', languages=['pl', 'en'])

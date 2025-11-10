@@ -33,6 +33,8 @@ RUN python3 -m venv .venv
 # install dependencies
 RUN .venv/bin/pip install "unstructured[all-docs]"
 RUN .venv/bin/pip install "fastapi[all]"
+RUN .venv/bin/pip install "logger"
+
 # RUN .venv/bin/pip install "uvicorn"
 
 RUN .venv/bin/pip freeze 
