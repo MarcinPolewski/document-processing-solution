@@ -32,12 +32,18 @@ RUN python3 -m venv .venv
 
 # install dependencies
 RUN .venv/bin/pip install "unstructured[all-docs]"
+RUN .venv/bin/pip install "fastapi[all]"
+# RUN .venv/bin/pip install "uvicorn"
+
 RUN .venv/bin/pip freeze 
 # RUN pip3 install --no-cache-dir -r requirements.txt
 
 # copy files
 COPY ./image3.jpg . 
+COPY ./test.pdf .
 COPY ./main.py .
+
+EXPOSE 8000
 
 # install requirements
 CMD [".venv/bin/python", "main.py"]
