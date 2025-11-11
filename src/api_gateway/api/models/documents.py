@@ -1,7 +1,8 @@
 from pydantic import BaseModel
 from fastapi import UploadFile
 
-# general document objects 
+# general document objects
+
 
 class DocumentDTO(BaseModel):
     document_id: str
@@ -13,17 +14,19 @@ class DocumentDTO(BaseModel):
 class ChunkDTO(BaseModel):
     chunk_id: str
     content: str
-    matching_score: float | None = None # ?? would be nice
-    
+    matching_score: float | None = None  # ?? would be nice
+
     # would be nice
     page: int | None = None
     position: any | None = None
 
+
 class DocumentWithChunks(BaseModel):
     document_id: str
     document_name: str
-    matching_score: float | None = None # ?? would be nice 
+    matching_score: float | None = None  # ?? would be nice
     matching_chunks: list[ChunkDTO]
+
 
 class DocumentInformation(BaseModel):
     document_id: str
@@ -38,13 +41,17 @@ class DocumentInformation(BaseModel):
 
 # Add document
 
+
 class AddDocumentRequest(BaseModel):
     document: UploadFile
+
 
 class AddDocumentResponse(BaseModel):
     document_id: str
 
+
 # search documents
+
 
 class SearchRequest(BaseModel):
     document_name: str | None = None
@@ -54,4 +61,3 @@ class SearchRequest(BaseModel):
 
 class SearchResponse(BaseModel):
     results: list[DocumentWithChunks]
-

@@ -1,6 +1,7 @@
 from src.document_processing.service_layer.embeding_service import EmbeddingService
 from src.document_processing.service_layer.chunking_service import ChunkingService
 
+
 class DocumentProcessingService:
     def __init__(self, embedding_service: EmbeddingService, chunking_service: ChunkingService) -> None:
         self._embedding_service = embedding_service
