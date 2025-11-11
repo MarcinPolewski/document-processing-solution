@@ -5,3 +5,7 @@ from document_vector_store.service_layer.document_service import DocumentStorage
 
 class Container(DeclarativeContainer):
     vector_store_service = providers.Singleton(DocumentStorageServiceLayer)
+
+def inject_dependencies():
+    container = Container()
+    # container.wire(modules=["src.api_gateway.api.controllers.documents"])

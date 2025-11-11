@@ -21,5 +21,5 @@ class Container(containers.DeclarativeContainer):
 
 def inject_dependencies():
     container = Container()
-    container.wire(modules=['document_chunking.api.controller.chunking'])
+    container.wire(modules=['document_processing.api.controller.chunking'])
     return container

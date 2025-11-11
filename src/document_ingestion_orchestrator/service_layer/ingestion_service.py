@@ -19,10 +19,11 @@ class IngestionService:
         self._blob_storage = blob_storage
 
     def ingest_document(self, file: BytesIO) -> None:
-        markdown_content = self._file_converter.convert_file_to_markdown(file)
-        chunk_embedding_pairs = self._document_processor.process_document(markdown_content)
-
         document_id = 'some_unique_id'
+        self._blob_storage.store_file(document_id, file)
+        markdown_content = self._file_converter.convert_file_to_markdown(file)
+        chunks_with_embeddings = self._document_processor.process_document(markdown_content)
 
-        # Store the embedding and processed content in the vector store
-        self._vector_store_service.store_embedding(document_id, dummy_embedding, processed_content)
+        for chunk, embedding in chunks_with_embeddings:
+            self._vector_store.store_embedding(document_id, embedding, chunk)
+

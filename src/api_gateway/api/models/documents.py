@@ -18,7 +18,7 @@ class ChunkDTO(BaseModel):
 
     # would be nice
     page: int | None = None
-    position: any | None = None
+    position: int | None = None
 
 
 class DocumentWithChunks(BaseModel):
