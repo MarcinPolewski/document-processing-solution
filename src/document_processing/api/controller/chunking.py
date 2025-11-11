@@ -1,8 +1,8 @@
 from fastapi import APIRouter 
-from document_chunking.service_layer.chunking_service import ChunkingService
-from document_chunking.container import Container
+from document_processing.service_layer.chunking_service import ChunkingService
+from document_processing.container import Container
 from dependency_injector.wiring import Provide, inject
-from document_chunking.api.models.chunking import ChunkRequest, ChunkResponse
+from document_processing.api.models.chunking import ChunkRequest, ChunkResponse
 
 from fastapi import HTTPException
 

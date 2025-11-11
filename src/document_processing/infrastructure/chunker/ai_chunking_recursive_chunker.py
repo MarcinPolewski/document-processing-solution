@@ -1,4 +1,4 @@
-from document_chunking.domain.chunker import Chunker
+from document_processing.domain.chunker import Chunker
 from ai_chunking import RecursiveTextSplitter
 
 class AiChunkingRecursiveChunker(Chunker):

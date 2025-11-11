@@ -1,4 +1,4 @@
-from document_chunking.domain.chunker import Chunker
+from document_processing.domain.chunker import Chunker
 from langchain_text_splitters import RecursiveCharacterTextSplitter, Language
 
 
