@@ -56,3 +56,5 @@ ADR template: https://github.com/adr/madr/blob/4.0.0/template/adr-template-minim
                 """Compute the factorial of a number."""
                 # function body
         ```
+
+![alt text](image.png)

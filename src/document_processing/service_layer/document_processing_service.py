@@ -10,4 +10,5 @@ class DocumentProcessingService:
     def process_document(self, document: str):
         chunks = self._chunking_service.chunk_document(document)
         embeddings = self._embedding_service.generate_embeddings_for_chunks(chunks)
-        return embeddings
+        chunks_with_embeddings = list(zip(chunks, embeddings))
+        return chunks_with_embeddings

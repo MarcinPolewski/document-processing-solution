@@ -14,7 +14,7 @@ class Container(containers.DeclarativeContainer):
     embedding_model = providers.Singleton(EmbeddingModel)
     embedding_service = providers.Singleton(EmbeddingService, embedding_model=embedding_model)
 
-    documnet_processing_service = providers.Singleton(
+    document_processing_service = providers.Singleton(
         DocumentProcessingService, embedding_service=embedding_service, chunking_service=chunking_service
     )
 
