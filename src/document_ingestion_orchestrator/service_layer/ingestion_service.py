@@ -26,4 +26,3 @@ class IngestionService:
 
         for chunk, embedding in chunks_with_embeddings:
             self._vector_store.store_embedding(document_id, embedding, chunk)
-

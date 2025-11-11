@@ -13,5 +13,5 @@ class Container(containers.DeclarativeContainer):
 
 def inject_dependencies():
     container = Container()
-    # container.wire(modules=['document_processing.api.code_interface.parsing_interface'])
+    container.wire(modules=['file_converter.api.code_interface.converter_interface'])
     return container

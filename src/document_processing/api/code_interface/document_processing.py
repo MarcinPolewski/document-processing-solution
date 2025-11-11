@@ -1,9 +1,9 @@
-from dependency_injector.wiring import injected, Provide
+from dependency_injector.wiring import inject, Provide
 from src.document_processing.service_layer.document_processing_service import DocumentProcessingService
 from document_processing.container import Container
 
 
-@injected
+@inject
 def process_document(
     document: str, processing_service: DocumentProcessingService = Provide[Container.document_processing_service]
 ):

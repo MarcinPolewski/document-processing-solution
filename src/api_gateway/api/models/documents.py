@@ -1,5 +1,4 @@
 from pydantic import BaseModel
-from fastapi import UploadFile
 
 # general document objects
 
@@ -40,10 +39,6 @@ class DocumentInformation(BaseModel):
 
 
 # Add document
-
-
-class AddDocumentRequest(BaseModel):
-    document: UploadFile
 
 
 class AddDocumentResponse(BaseModel):
