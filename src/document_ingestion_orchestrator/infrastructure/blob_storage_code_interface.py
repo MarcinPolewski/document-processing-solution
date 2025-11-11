@@ -3,9 +3,9 @@ from io import BytesIO
 
 
 class BlobStorageCodeInterface(BlobStorage):
-    def save_document(document_id, file: BytesIO) -> None:
-        print('Saving document to blob storage')
+    def save_file(self, document_id, file: BytesIO) -> None:
+        print('Saving file to blob storage')
 
-    def retrieve_document(document_id) -> BytesIO:
-        print('Retrieving document from blob storage')
+    def retrieve_file(self, document_id) -> BytesIO:
+        print('Retrieving file from blob storage')
         return BytesIO()

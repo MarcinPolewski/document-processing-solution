@@ -3,4 +3,5 @@ from io import BytesIO
 
 
 class FileConverter(ABC):
-    def convert_file_to_markdown(file: BytesIO) -> str: ...
+    @abstractmethod
+    def convert_file_to_markdown(self, file: BytesIO) -> str: ...

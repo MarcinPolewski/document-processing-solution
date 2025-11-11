@@ -3,6 +3,6 @@ from document_ingestion_orchestrator.domain.document_processor import DocumentPr
 
 
 class DocumentProcessorCodeInterface(DocumentProcessor):
-    def process_document(document_in_markdown: str) -> dict:
+    def process_document(self, document_in_markdown: str) -> dict:
         print('Processing document')
         return process_document(document_in_markdown)

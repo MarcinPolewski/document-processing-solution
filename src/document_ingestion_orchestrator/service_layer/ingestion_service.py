@@ -20,7 +20,7 @@ class IngestionService:
 
     def ingest_document(self, file: BytesIO) -> None:
         document_id = 'some_unique_id'
-        self._blob_storage.store_file(document_id, file)
+        self._blob_storage.save_file(document_id, file)
         markdown_content = self._file_converter.convert_file_to_markdown(file)
         chunks_with_embeddings = self._document_processor.process_document(markdown_content)
 
