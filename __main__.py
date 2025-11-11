@@ -18,11 +18,13 @@ def wire_dependencies():
     from file_converter.container import inject_dependencies as inject_file_converter_dependencies
     from document_vector_store.container import inject_dependencies as inject_document_vector_storage_dependencies
     from api_gateway.container import inject_dependencies as inject_api_gateway_dependencies
+    from document_ingestion_orchestrator.container import inject_dependencies as inject_document_ingestion_orchestrator_dependencies
 
     inject_api_gateway_dependencies()
     inject_document_processing_dependencies()
     inject_file_converter_dependencies()
     inject_document_vector_storage_dependencies()
+    inject_document_ingestion_orchestrator_dependencies()
 
 
 def main():
