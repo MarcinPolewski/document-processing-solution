@@ -11,3 +11,4 @@ def test_text_chunking(chunking_service: ChunkingService):
     assert len(chunks) > 1
     for chunk in chunks:
         assert len(chunk) <= 1000  # Assuming chunk size is set to 1000 characters
+        print(chunk)

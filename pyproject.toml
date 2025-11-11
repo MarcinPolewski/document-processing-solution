@@ -5,11 +5,11 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "ai-chunking>=0.1.9",
     "dependency-injector>=4.48.2",
     "docling>=2.61.2",
     "fastapi>=0.121.1",
     "langchain>=1.0.5",
+    "langchain-text-splitters>=1.0.0",
     "pytesseract>=0.3.13",
     "uvicorn>=0.38.0",
 ]
@@ -76,3 +76,10 @@ skip-magic-trailing-comma = false
 
 # Like Black, automatically detect the appropriate line ending.
 line-ending = "auto"
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["."]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
