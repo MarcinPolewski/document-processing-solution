@@ -6,8 +6,8 @@ from file_converter.infrastructure.converter.docling_converter import DoclingCon
 
 
 class Container(containers.DeclarativeContainer):
-    docling = (providers.Singleton(DocumentConverter),)
-    converter = (providers.Singleton(DoclingConverter, docling_converter=docling),)
+    docling = providers.Singleton(DocumentConverter)
+    converter = providers.Singleton(DoclingConverter, docling_converter=docling)
     conversion_service = providers.Singleton(ConversionService, converter=converter)
 
 

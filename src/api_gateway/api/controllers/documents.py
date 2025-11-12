@@ -11,6 +11,8 @@ from fastapi.responses import FileResponse
 from api_gateway.container import Container
 from api_gateway.service_layer.document_service import DocumentService
 from dependency_injector.wiring import Provide, inject
+from io import BytesIO
+
 
 
 router = APIRouter(prefix='/documents', tags=['documents'])
@@ -18,13 +20,16 @@ router = APIRouter(prefix='/documents', tags=['documents'])
 
 @router.post('/')
 @inject
-def add_document(
+async def add_document(
     document_service: Annotated[DocumentService, Depends(Provide[Container.document_service])],
     document: UploadFile = File(...),
 ) -> AddDocumentResponse:
     document_id = 'some_generated_id'
 
-    document_service.ingest_document(document)
+    bytes = await document.read()
+    bytest_io = BytesIO(bytes)
+
+    document_service.ingest_document(bytest_io)
 
     return AddDocumentResponse(document_id=document_id)
 
