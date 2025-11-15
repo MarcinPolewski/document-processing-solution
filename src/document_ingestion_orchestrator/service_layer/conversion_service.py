@@ -1,4 +1,4 @@
-from file_converter.domain.converter import FileConverter
+from document_ingestion_orchestrator.domain.converter import FileConverter
 from io import BytesIO
 
 

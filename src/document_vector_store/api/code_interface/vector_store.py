@@ -10,7 +10,7 @@ def store_embedding(
     text: str,
     vector_store_service: DocumentStorageServiceLayer = Provide[Container.vector_store_service],
 ) -> None:
-    vector_store_service.store_embedding({'document_id': document_id, 'embedding': embedding, 'text': text})
+    vector_store_service.store_embedding(document_id, embedding, text)
 
 
 @inject
