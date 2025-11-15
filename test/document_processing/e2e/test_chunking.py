@@ -1,4 +1,4 @@
-from src.document_processing.service_layer.chunking_service import ChunkingService
+from src.document_ingestion_orchestrator.service_layer.chunking_service import ChunkingService
 
 
 def test_text_chunking(chunking_service: ChunkingService):

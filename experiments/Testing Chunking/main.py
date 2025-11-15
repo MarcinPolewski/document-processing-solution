@@ -23,7 +23,7 @@ with open('doc.md', 'w') as f:
 chunk_iter = chunker.chunk(dl_doc=doc)
 print(chunk_iter)
 print('Document Chunks:')
-for chunk in chunk_iter:
-    print(f'Chunk ID: {chunk.id}')
-    print(f'Chunk Text: {chunk.get_text()}')
+for i, chunk in enumerate(chunk_iter):
+    print(f'Chunk ID: {i}')
+    print(f'Chunk Text: {chunk.text}')
     print('-----')
