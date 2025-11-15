@@ -56,6 +56,12 @@ ADR template: https://github.com/adr/madr/blob/4.0.0/template/adr-template-minim
                 """Compute the factorial of a number."""
                 # function body
         ```
+- squash on merge
+- code review on pull requests
+- do not force push on main xd
+- always have pre commit hooks enables
+- when making an architectural decition, create an ADR(architecutral decition record)
+- use cohesive language(also add to the list;) )
 
 ![alt text](image.png)
 
