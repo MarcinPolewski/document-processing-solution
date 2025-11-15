@@ -1,9 +1,18 @@
 repos:
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.18.2
+repos:
+  - repo: https://github.com/facebook/pyrefly-pre-commit
+    rev: 0.0.1
     hooks:
-    - id: mypy
-      args: [--strict, --install-types, --exclude=tests/]
+      - id: pyrefly-typecheck-system
+        name: Pyrefly (type checking)
+        pass_filenames: false # Recomended to do full repo checks. However, you can change this to `true` to only check changed files
+        exclude: |
+          (?x)(
+            ^test/ |
+            ^expermients/ |
+            ^tests/ |
+          )
+
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # Ruff version.
     rev: v0.14.3
@@ -11,5 +20,18 @@ repos:
       # Run the linter.
       - id: ruff-check
         args: [--fix]
+        exclude: |
+          (?x)(
+            ^test/ |
+            ^expermients/ |
+            ^tests/ |
+          )
+        
       # Run the formatter.
       - id: ruff-format
+        exclude: |
+          (?x)(
+            ^test/ |
+            ^expermients/ |
+            ^tests/ |
+          )
