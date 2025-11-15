@@ -10,7 +10,7 @@ unsetup:
 	uv run pre-commit clean
 
 run-all:
-	uv run main.py
+	uv run __main__.py
 
 run-tests:
 	pytest check ./tests
