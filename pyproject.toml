@@ -10,6 +10,7 @@ dependencies = [
     "fastapi>=0.121.1",
     "langchain>=1.0.5",
     "langchain-text-splitters>=1.0.0",
+    "pydantic>=2.0.0",
     "pytesseract>=0.3.13",
     "python-multipart>=0.0.20",
     "sentence-transformers>=5.1.2",
@@ -18,6 +19,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "mypy>=1.18.2",
     "pre-commit>=4.3.0",
     "pytest>=9.0.0",
     "ruff>=0.14.3",
@@ -85,3 +87,8 @@ pythonpath = ["."]
 python_files = "test_*.py"
 python_classes = "Test*"
 python_functions = "test_*"
+
+[tool.mypy]
+mypy_path = "$MYPY_CONFIG_FILE_DIR/src"
+explicit_package_bases = true
+

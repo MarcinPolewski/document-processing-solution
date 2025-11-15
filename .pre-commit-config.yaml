@@ -3,7 +3,7 @@ repos:
     rev: v1.18.2
     hooks:
     - id: mypy
-      args: [--strict, --exclude=tests/]
+      args: [--strict, --install-types, --exclude=tests/]
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # Ruff version.
     rev: v0.14.3

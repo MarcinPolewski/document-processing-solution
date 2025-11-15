@@ -7,6 +7,6 @@ from document_ingestion_orchestrator.container import Container
 @inject
 def ingest_document(
     file: BytesIO,
-    service: IngestionService = Provide[Container.document_ingestion_orchestrator],
+    service: IngestionService = Provide[Container.ingestion_service],
 ) -> None:
     return service.ingest_document(file)
