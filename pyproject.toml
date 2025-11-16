@@ -90,6 +90,6 @@ python_functions = "test_*"
 
 
 [tool.pyrefly]
-search_path = [
-    "src/"
-]
+project-includes = ["src"]
+project-excludes = ["**/.[!/.]*", "**/tests"]
+search-path = ["src"]
