@@ -1,7 +1,7 @@
 from dependency_injector import containers, providers
 
-from api_gateway.service_layer.document_service import DocumentService
-from api_gateway.infrastructure.document_ingestion_orchestrator_code_interfacce import DocumentIngestionOrchestratorCodeInterface
+from service_layer.document_service import DocumentService
+from infrastructure.document_ingestion_orchestrator_code_interfacce import DocumentIngestionOrchestratorCodeInterface
 
 
 class Container(containers.DeclarativeContainer):
@@ -13,4 +13,4 @@ class Container(containers.DeclarativeContainer):
 
 def inject_dependencies():
     container = Container()
-    container.wire(modules=['api_gateway.api.controllers.documents'])
+    container.wire(modules=['api.documents'])

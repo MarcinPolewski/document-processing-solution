@@ -1,6 +1,6 @@
 from typing import Annotated
 from fastapi import APIRouter, Depends, UploadFile, File
-from api_gateway.api.models.documents import (
+from api.models.documents import (
     AddDocumentResponse,
     SearchRequest,
     SearchResponse,
@@ -8,8 +8,8 @@ from api_gateway.api.models.documents import (
     DocumentInformation,
 )
 from fastapi.responses import FileResponse
-from api_gateway.container import Container
-from api_gateway.service_layer.document_service import DocumentService
+from container import Container
+from service_layer.document_service import DocumentService
 from dependency_injector.wiring import Provide, inject
 from io import BytesIO
 

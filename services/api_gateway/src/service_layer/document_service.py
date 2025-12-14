@@ -1,5 +1,5 @@
 from io import BytesIO
-from api_gateway.domain.document_ingestion_orchestrator import DocumentIngestionOrchestrator
+from domain.document_ingestion_orchestrator import DocumentIngestionOrchestrator
 
 
 class DocumentService:

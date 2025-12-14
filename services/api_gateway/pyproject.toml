@@ -7,6 +7,9 @@ requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.121.1",
     "uvicorn>=0.38.0",
+    "dependency-injector>=4.48.2",
+    "python-multipart>=0.0.20",
+    "pydantic>=2.12.5",
 ]
 
 [tool.pytest.ini_options]

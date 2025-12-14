@@ -10,11 +10,5 @@ RUN uv sync
 
 COPY src ./src
 
-# # Set environment variables
-# ENV PATH="/app/.venv/bin:$PATH"
-# ENV PYTHONPATH=/app
-
-
-# Run the application
-# CMD ["python", "-m", "src"]
+EXPOSE 8080
 CMD ["uv", "run", "./src/__main__.py"]
