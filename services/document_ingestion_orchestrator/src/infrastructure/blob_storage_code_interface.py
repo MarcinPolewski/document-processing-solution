@@ -1,4 +1,4 @@
-from document_ingestion_orchestrator.domain.blob_storage import BlobStorage
+from domain.blob_storage import BlobStorage
 from io import BytesIO
 
 

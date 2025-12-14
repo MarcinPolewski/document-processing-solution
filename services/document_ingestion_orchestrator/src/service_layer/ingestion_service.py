@@ -1,7 +1,7 @@
 from io import BytesIO
-from document_ingestion_orchestrator.service_layer.conversion_service import ConversionService
-from document_ingestion_orchestrator.service_layer.chunking_service import ChunkingService
-from document_ingestion_orchestrator.service_layer.embeding_service import EmbeddingService
+from service_layer.conversion_service import ConversionService
+from service_layer.chunking_service import ChunkingService
+from service_layer.embeding_service import EmbeddingService
 
 
 class IngestionService:

@@ -1,4 +1,4 @@
-from document_ingestion_orchestrator.domain.vector_storage_service import VectorStore
+from domain.vector_storage_service import VectorStore
 from io import BytesIO
 
 

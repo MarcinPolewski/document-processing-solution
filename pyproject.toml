@@ -81,15 +81,16 @@ skip-magic-trailing-comma = false
 # Like Black, automatically detect the appropriate line ending.
 line-ending = "auto"
 
-[tool.pytest.ini_options]
-testpaths = ["test"]
-pythonpath = ["."]
-python_files = "test_*.py"
-python_classes = "Test*"
-python_functions = "test_*"
 
 
 [tool.pyrefly]
 project-includes = ["src"]
 project-excludes = ["**/.[!/.]*", "**/tests"]
 search-path = ["src"]
+
+[tool.uv.workspace]
+members = [
+    "services/api_gateway",
+    "services/document_ingestion_orchestrator",
+    "services/document_vector_store",
+]

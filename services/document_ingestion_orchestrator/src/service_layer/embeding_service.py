@@ -1,4 +1,4 @@
-from document_ingestion_orchestrator.domain.embedding_model import EmbeddingModel
+from domain.embedding_model import EmbeddingModel
 
 
 class EmbeddingService:

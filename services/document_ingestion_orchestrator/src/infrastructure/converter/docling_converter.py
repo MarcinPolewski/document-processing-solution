@@ -1,5 +1,5 @@
 from docling.document_converter import DocumentConverter
-from document_ingestion_orchestrator.domain.converter import FileConverter
+from domain.converter import FileConverter
 from io import BytesIO
 
 from docling.datamodel.base_models import DocumentStream

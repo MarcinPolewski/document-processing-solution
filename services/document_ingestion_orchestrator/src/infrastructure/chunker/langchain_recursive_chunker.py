@@ -1,4 +1,4 @@
-from document_ingestion_orchestrator.domain.chunker import Chunker
+from domain.chunker import Chunker
 from langchain_text_splitters import RecursiveCharacterTextSplitter, Language
 
 
