@@ -1,6 +1,14 @@
-version: '3.8'
-
 services:
+
+  api_gateway:
+    build: ./services/api_gateway
+    ports:
+      - "8080:8080"
+  document_ingestion_orchestrator: 
+    build: ./services/document_ingestion_orchestrator
+    ports:
+      - "8081:8080"
+
   db:
     # Postgres with pgvector extension preinstalled
     image: pgvector/pgvector:0.8.1-pg16
