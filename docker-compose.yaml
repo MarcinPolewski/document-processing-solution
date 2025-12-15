@@ -13,9 +13,12 @@ services:
     # Postgres with pgvector extension preinstalled
     image: pgvector/pgvector:0.8.1-pg16
     restart: unless-stopped
+    secrets:
+      - db_user_password
+      - db_user_login
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER_FILE: /run/secrets/db_user_login
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_user_password
       POSTGRES_DB: vector_db
       # Optimize for vector operations
       POSTGRES_INITDB_ARGS: "--data-checksums"
@@ -30,7 +33,7 @@ services:
       -c wal_buffers=16MB
       -c default_statistics_target=100
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - vector_db_data:/var/lib/postgresql/data
       - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
     ports:
       - "5432:5432"
@@ -67,3 +70,12 @@ services:
 volumes:
   azurite_data:
   db_data:
+  vector_db_data:
+
+secrets: 
+  db_user_password:
+    file: ./.secrets/db_user_password.txt
+  db_user_login:
+    file: ./.secrets/db_user_login.txt
+  jwt_secret:
+    file: ./.secrets/jwt_secret.txt

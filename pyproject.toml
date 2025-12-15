@@ -98,3 +98,6 @@ members = [
     "services/document_ingestion_orchestrator",
     "services/document_vector_store",
 ]
+project-includes = ["src"]
+project-excludes = ["**/.[!/.]*", "**/tests"]
+search-path = ["src"]

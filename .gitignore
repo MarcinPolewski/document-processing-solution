@@ -217,3 +217,5 @@ __marimo__/
 
 skrypt.py
 output.txt
+# docker secrets 
+.secrets
