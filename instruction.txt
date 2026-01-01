@@ -1,5 +1,0 @@
-CREATE DOCKER WITH AZURE BLOB SERVICE:
-docker run --name azurite -p 10000:10000 mcr.microsoft.com/azure-storage/azurite azurite-blob --blobHost 0.0.0.0 --blobPort 10000 --loose
-
-CREATE BLOB CONTAINER INSIDE BLOB SERVICE:
-az storage container create --name zprp --connection-string "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://0.0.0.0:10000/devstoreaccount1" --auth-mode key
