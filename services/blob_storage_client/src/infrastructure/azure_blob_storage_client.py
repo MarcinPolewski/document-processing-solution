@@ -13,18 +13,27 @@ class AzureBlobStorageClient(GenericBlobStorageClient):
     """ Client for Azure Blob Storage """
 
     def __init__(self):
-        account_name = os.getenv("AZURE_STORAGE_ACCOUNT_NAME")
-        account_key = os.getenv("AZURE_STORAGE_ACCOUNT_KEY")
-        account_url = os.getenv("AZURE_STORAGE_URL") + account_name
         container_name = os.getenv("AZURE_BLOB_CONTAINER")
+        if not container_name:
+            raise RuntimeError("Missing Azure Blob Storage container name (check .env)")
 
-        if not all([account_name, account_key, account_url, container_name]):
-            raise RuntimeError("Missing Azure Blob Storage environment variables")
+        connection_string = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
+        if connection_string:
+            ''' If using azurite '''
+            self._service = BlobServiceClient.from_connection_string(connection_string)
 
-        self._service = BlobServiceClient(
-            account_url=account_url,
-            credential=account_key,
-        )
+        else:
+            ''' If using official Azure Blob Storage'''
+            account_key = os.getenv("AZURE_STORAGE_ACCOUNT_KEY")
+            account_url = os.getenv("AZURE_STORAGE_URL")
+
+            if not all([account_key, account_url]):
+                raise RuntimeError("Missing Azure Blob Storage environment variables (check .env)")
+
+            self._service = BlobServiceClient(
+                account_url=account_url,
+                credential=account_key,
+            )
 
         self._container_name = container_name
         self._container = self._service.get_container_client(container_name)
