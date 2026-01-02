@@ -71,6 +71,8 @@ volumes:
   azurite_data:
   db_data:
   vector_db_data:
+  azurite_data:
+  db_data:
 
 secrets: 
   db_user_password:
