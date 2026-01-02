@@ -1,2 +1,2 @@
-from generic_blob_storage_client import GenericBlobStorageClient
-from upload_payload import UploadRequest, UploadResponse
+from .generic_blob_storage_client import GenericBlobStorageClient
+from .upload_payload import UploadRequest, UploadResponse
