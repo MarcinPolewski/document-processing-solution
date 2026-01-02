@@ -52,9 +52,6 @@ class AzureBlobStorageClient(GenericBlobStorageClient):
         ) -> str:
         """ Uploads a file to the Azure Blob Storage """
 
-        if not filename or not file:
-            raise ValueError("filename and file required")
-
         blob = self._container.get_blob_client(filename)
 
         blob.upload_blob(
@@ -68,8 +65,6 @@ class AzureBlobStorageClient(GenericBlobStorageClient):
         return blob.url
 
     def fetch(self, filename: str) -> bytes:
-        if not filename:
-            raise ValueError("filename required")
 
         blob = self._container.get_blob_client(filename)
 

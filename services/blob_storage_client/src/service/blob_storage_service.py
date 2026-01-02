@@ -9,4 +9,9 @@ class BlobStorageService:
         self._repository = repository
     
     def upload(self, filename:str, file:bytes) -> str:
-        self._repository.upload(filename=filename, file=file)
+
+        if not filename or not file:
+            raise ValueError("filename and file required")
+        
+        url = self._repository.upload(filename=filename, file=file)
+        return url
