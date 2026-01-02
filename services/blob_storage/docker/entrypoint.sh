@@ -16,12 +16,12 @@ done
 
 echo "Azurite is up."
 
-# Create drocsid container
+# Create zprp container
 az storage container create \
-  --name drocsid \
+  --name zprp \
   --connection-string "DefaultEndpointsProtocol=http;AccountName=${AZURE_STORAGE_ACCOUNT};AccountKey=${AZURE_STORAGE_ACCOUNT_KEY};BlobEndpoint=http://0.0.0.0:10000/${AZURE_STORAGE_ACCOUNT}" \
   --public-access blob
 
-echo "Container 'drocsid' created."
+echo "Container 'zprp' created."
 
 wait $AZURITE_PID
