@@ -12,6 +12,7 @@ def test_upload_success():
 
     assert r.status_code == 201
     assert "url" in r.json()
+    assert r.json()['url'] == "http://azurite:10000/devstoreaccount1/zprp/test.txt"
 
 
 def test_upload_invalid_argument():
