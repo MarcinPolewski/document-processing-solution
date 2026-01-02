@@ -1,4 +1,4 @@
-from azure_blob_storage_client import AzureBlobStorageClient
+from .azure_blob_storage_client import AzureBlobStorageClient
 from dotenv import load_dotenv
 import os
 
