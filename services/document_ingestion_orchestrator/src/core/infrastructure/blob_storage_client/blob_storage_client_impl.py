@@ -9,10 +9,6 @@ if TYPE_CHECKING:
     from io import BytesIO
     from core.config import BlobStorageConfig
 
-from logging import getLogger
-
-logger = getLogger(__name__)
-
 class BlobStorageClientImpl(BlobStorageClient):
 
     def __init__(self, blob_storage_client: BlobStorageConfig, authorization_context: AuthorizationContext)->None: 
@@ -21,7 +17,6 @@ class BlobStorageClientImpl(BlobStorageClient):
 
     def _prepare_request_heaaders(self) -> dict[str, str]:
         authorized_user = self._authorization_context.get_authorized_user()
-
         return {"Authorization": f"Bearer {authorized_user.raw_token}"}
 
     async def upload_file(self, file_id: UUID, file_name: str, file: BytesIO) -> None:
@@ -31,6 +26,4 @@ class BlobStorageClientImpl(BlobStorageClient):
             files = {'file': (file_name, file)}
             response = await client.post(url, files=files, headers=headers)
             response.raise_for_status()
-
-        logger.info(f"Uploading file {file_name} with ID {file_id} to blob storage.")
         

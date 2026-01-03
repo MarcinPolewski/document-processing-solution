@@ -3,6 +3,7 @@ from core.infrastructure.vector_storage_client.vector_storage_client import Vect
 from core.infrastructure.blob_storage_client.blob_storage_client import BlobStorageClient
 from typing import TYPE_CHECKING
 from uuid import  uuid4
+from logging import getLogger
 
 if TYPE_CHECKING:
     from io import BytesIO
@@ -11,7 +12,7 @@ if TYPE_CHECKING:
     from core.service_layer.embeding_service import EmbeddingService
     from uuid import UUID
 
-
+logger = getLogger(__name__)
 
 
 class IngestionService:
@@ -31,6 +32,7 @@ class IngestionService:
 
     async def _store_original_document(self,file_id: UUID, file_name: str, file: BytesIO) -> None:
         await self._blob_storage_client.upload_file(file_id=file_id, file_name=file_name, file=file)
+        logger.debug(f"File of id {file_id} stored in blob storage.")
 
     async def _store_chunks_to_vector_storage(self, file_id: UUID, file: BytesIO) -> None:
         markdown_content = self._file_conversion_service.convert_file_to_markdown(file)
@@ -40,8 +42,11 @@ class IngestionService:
         for chunk, embedding in zip(chunks, embeddings):
             await self._vector_storage_client.store_vector(file_id, chunk, embedding)
 
+        logger.debug(f"Chunks for file id {file_id} stored in vector storage.")
+
     async def ingest_document(self, file_name: str, file: BytesIO) -> None:
         new_file_id = uuid4()
         await self._store_original_document(new_file_id, file_name, file)
+        await self._store_chunks_to_vector_storage(new_file_id, file)
 
       

@@ -2,12 +2,34 @@ from __future__ import annotations
 from core.infrastructure.vector_storage_client.vector_storage_client import VectorStorageClient
 from typing import TYPE_CHECKING
 from logging import getLogger 
+import httpx
 
 if TYPE_CHECKING:
     from uuid import UUID
+    from auth.authorization_context import AuthorizationContext
+    from core.config import VectorStorageConfig
 
 logger = getLogger(__name__)
 
 class VectorStorageClientImpl(VectorStorageClient):
+
+    def __init__(self, vector_storage_client: VectorStorageConfig, authorization_context: AuthorizationContext)->None: 
+        self._vector_storage_config = vector_storage_client
+        self._authorization_context = authorization_context
+
+    def _prepare_request_heaaders(self) -> dict[str, str]:
+        authorized_user = self._authorization_context.get_authorized_user()
+        return {"Authorization": f"Bearer {authorized_user.raw_token}"}
+    
     async def store_vector(self, file_id: UUID, chunk: str, embedding: list[float]) -> None:
-        logger.info(f"Storing vector for\nfile ID: {file_id}\n chunk: {chunk}\n embedding: {embedding[:10]}...")
+        async with httpx.AsyncClient(timeout=self._vector_storage_config.timeout) as client:
+            headers = self._prepare_request_heaaders()
+            url = self._vector_storage_config.api_url
+            payload = {
+                "file_id": str(file_id),
+                "chunk": chunk,
+                "embedding": embedding
+            }
+            response = await client.post(url, json=payload, headers=headers)
+            response.raise_for_status()
+        
