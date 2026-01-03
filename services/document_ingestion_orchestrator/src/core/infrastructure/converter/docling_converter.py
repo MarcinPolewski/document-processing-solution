@@ -1,9 +1,11 @@
-from docling.document_converter import DocumentConverter
-from domain.converter import FileConverter
-from io import BytesIO
-
+from __future__ import annotations
+from typing import TYPE_CHECKING
 from docling.datamodel.base_models import DocumentStream
+from core.infrastructure.converter.converter import FileConverter
 
+if TYPE_CHECKING:
+    from docling.document_converter import DocumentConverter
+    from io import BytesIO
 
 class DoclingConverter(FileConverter):
     def __init__(self, docling_converter: DocumentConverter):

@@ -1,5 +1,8 @@
-from domain.converter import FileConverter
-from io import BytesIO
+from __future__ import annotations
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from core.infrastructure.converter.converter import FileConverter
+    from io import BytesIO
 
 
 class ConversionService:

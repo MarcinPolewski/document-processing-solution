@@ -1,4 +1,4 @@
-from domain.embedding_model import EmbeddingModel
+from core.infrastructure.embedding_model.embedding_model import EmbeddingModel
 from sentence_transformers import SentenceTransformer
 
 

@@ -1,4 +1,7 @@
-from domain.embedding_model import EmbeddingModel
+from __future__ import annotations
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from core.infrastructure.embedding_model.embedding_model import EmbeddingModel
 
 
 class EmbeddingService:
