@@ -19,8 +19,10 @@ services:
     ports:
       - "8081:8080"
     secrets:
-      - jwt_public_key
-
+      - jwt_validation
+      - vector_storage
+      - blob_storage_connection_config
+      - doc_ingestion_app_config
   auth_db:
     build: ./services/auth_db
     restart: unless-stopped

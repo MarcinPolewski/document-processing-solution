@@ -4,11 +4,11 @@ class BlobStorageConfig(BaseSettings):
     upload_url: str = "blobstorage/upload"
     timeout: int = 30  # seconds
 
-    model_config = SettingsConfigDict(env_file=".env.blob_storage", env_prefix="BLOB_STORAGE_")
+    model_config = SettingsConfigDict(env_file="/run/secrets/blob_storage_connection_config", env_prefix="BLOB_STORAGE_")
 
 class VectorStorageConfig(BaseSettings):
     api_url: str = "vectorstorage/upload"
     timeout: int = 30  # seconds
 
-    model_config = SettingsConfigDict(env_file=".env.vector_storage", env_prefix="VECTOR_STORAGE_")
+    model_config = SettingsConfigDict(env_file="/run/secrets/vector_storage", env_prefix="VECTOR_STORAGE_")
 

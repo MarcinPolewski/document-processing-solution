@@ -13,12 +13,12 @@ from container import Container
 from fastapi import FastAPI
 from core.api.router import router
 import uvicorn
-from core.config import AppConfig
 from fastapi import status
 import logging 
 
 if TYPE_CHECKING:
     from fastapi import Request
+    from app_config import AppConfig
 
 # Add src directory to Python path
 src_path = Path(__file__).parent / 'src'
