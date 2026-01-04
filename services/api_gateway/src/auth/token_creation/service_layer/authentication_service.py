@@ -2,7 +2,6 @@ from __future__ import annotations
 from uuid import uuid4
 from auth.token_creation.errors import InvalidCredentialsError
 from typing import TYPE_CHECKING
-from pydantic.types import SecretStr
 import secrets
 from auth.token_creation.domain.user import User
 
@@ -24,20 +23,20 @@ class AuthenticationService:
         self._jwt_service = jwt_service
         self._password_hasher = password_hasher
 
-    async def _hash_password(self, password: SecretStr) -> str: 
-        hashed = self._password_hasher.hash(password.get_secret_value())
+    async def _hash_password(self, password: str) -> str: 
+        hashed = self._password_hasher.hash(password)
         return hashed
 
-    def _do_passwords_match(self, hashed_password: str, plain_password:  SecretStr) -> bool:
+    def _do_passwords_match(self, hashed_password: str, plain_password:  str) -> bool:
         try:
             return self._password_hasher.verify(
                 hashed_password,
-                plain_password.get_secret_value()
+                plain_password
             )
         except Exception:
             return False
 
-    async def login(self, email: EmailStr, password: SecretStr) -> SecretStr:
+    async def login(self, email: EmailStr, password: str) -> str:
         unit_of_work: SqlAlchemyUnitOfWork = await self._unit_of_work_factory()
         
         async with unit_of_work as uow:
@@ -51,10 +50,10 @@ class AuthenticationService:
             ) is False:
                 raise InvalidCredentialsError("Invalid username or password")
 
-            return SecretStr(secret_value=self._jwt_service.create_token(user=user))
+            return self._jwt_service.create_token(user=user)
 
 
-    async def register(self, username: SecretStr, email: EmailStr, password: SecretStr) -> SecretStr:
+    async def register(self, username: str, email: EmailStr, password: str) -> str:
         unit_of_work: SqlAlchemyUnitOfWork = await self._unit_of_work_factory()
 
         async with unit_of_work as uow:
@@ -65,14 +64,14 @@ class AuthenticationService:
             hashed_password: str = await self._hash_password(password)
             new_user = User(
                 id=str(uuid4()),
-                username=username.get_secret_value(),
+                username=username,
                 email=email,
                 hashed_password=hashed_password
             )
             await uow.user_repository.add(new_user)
             await uow.commit()
 
-        return SecretStr(secret_value=self._jwt_service.create_token(user=new_user))
+        return self._jwt_service.create_token(user=new_user)
     
     async def generate_csrf_token(self) -> str:
          return secrets.token_urlsafe(64)

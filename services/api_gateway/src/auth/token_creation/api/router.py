@@ -1,4 +1,4 @@
-from pydantic.types import SecretStr
+
 from auth.token_creation.api.models import RegisterResponse
 from auth.token_creation.api.models import RegisterRequest
 from auth.token_creation.api.models import LoginResponse
@@ -28,8 +28,8 @@ async def login(
 
     try:
         jwt_token = await auth_service.login(login_request.email, login_request.password)
-        response.set_cookie(key="session", value=jwt_token.get_secret_value(), httponly=True, secure=True, samesite="lax")
-        return LoginResponse(message="Login successful")
+        # response.set_cookie(key="session", value=jwt_token, httponly=True, secure=True, samesite="lax")
+        return LoginResponse(message="Login successful", token=jwt_token)
     except InvalidCredentialsError as e:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials") from e
 
@@ -40,14 +40,15 @@ async def register(register_request: RegisterRequest, response: Response, auth_s
 ) -> RegisterResponse:
     try:
         jwt_token = await auth_service.register(username=register_request.username, email=register_request.email, password=register_request.password)
-        response.set_cookie(key="session", value=jwt_token.get_secret_value(), httponly=True, secure=True, samesite="lax")
-        return RegisterResponse(message="Registration successful")
+        # response.set_cookie(key="session", value=jwt_token, httponly=True, secure=True, samesite="lax")
+        return RegisterResponse(message="Registration successful", token=jwt_token)
     except UserAlreadyExistsError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="User already exists") from e
 
 @router.get("/csrf-token")
 @inject
 async def get_csrf_token(response: Response, auth_service: AuthenticationService = Depends(Provide[Container.authentication_service]),
-) -> None:
+) -> dict[str, str]:
     csrf_token = await auth_service.generate_csrf_token()
-    response.set_cookie(key="csrf_token", value=csrf_token, httponly=False, secure=True, samesite="strict")
+    response.set_cookie(key="csrf_token", value=csrf_token, httponly=False, secure=False, samesite="lax")
+    return {"token": csrf_token}
