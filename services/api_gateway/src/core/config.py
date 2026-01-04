@@ -4,7 +4,7 @@ class DocumentIngestionServiceConfig(BaseSettings):
     service_url: str
     api_key: str
 
-    model_config = SettingsConfigDict(env_file=".doc-ingest-env", env_prefix="DOC_INGEST_")
+    model_config = SettingsConfigDict(env_file="/run/secrets/document_ingestion_connection_config", env_prefix="DOC_INGEST_")
 
     @property
     def ingest_url(self) -> str:

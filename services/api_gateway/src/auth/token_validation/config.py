@@ -9,4 +9,4 @@ class JwtConfig(BaseSettings):
     audience: str
     algorithm: str
 
-    model_config = SettingsConfigDict(env_file=".env", env_prefix="JWT_") 
+    model_config = SettingsConfigDict(env_file="/run/secrets/jwt_validation", env_prefix="JWT_")
