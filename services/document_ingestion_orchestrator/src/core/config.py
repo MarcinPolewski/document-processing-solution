@@ -12,8 +12,3 @@ class VectorStorageConfig(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".vector_storage_env", env_prefix="VECTOR_STORAGE_")
 
-class AppConfig(BaseSettings):
-    port: int = 8000
-    host: str = "0.0.0.0"
-    
-    model_config = SettingsConfigDict(env_file=".app_env", env_prefix="APP_") 

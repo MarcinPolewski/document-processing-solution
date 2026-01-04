@@ -14,7 +14,7 @@ from core.infrastructure.embedding_model.sentence_transformers_embedding_model i
 from core.service_layer.embeding_service import EmbeddingService
 from auth.config import JwtConfig
 from auth.authorization_context import AuthorizationContext
-from core.config import AppConfig
+from app_config import AppConfig
 
 class Container(containers.DeclarativeContainer):
     # JWT Token Service
