@@ -6,11 +6,10 @@ import os
 import jwt
 from datetime import datetime, timezone
 from typing import Dict, Any, Optional
-from cryptography.hazmat.primitives import serialization
 from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
 
 
-class JWTTokenService:
+class JwtValidationService:
     def __init__(self, jwt_config: JwtConfig):
         self._jwt_config = jwt_config
         

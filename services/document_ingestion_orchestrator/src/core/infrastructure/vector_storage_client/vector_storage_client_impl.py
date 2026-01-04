@@ -13,8 +13,8 @@ logger = getLogger(__name__)
 
 class VectorStorageClientImpl(VectorStorageClient):
 
-    def __init__(self, vector_storage_client: VectorStorageConfig, authorization_context: AuthorizationContext)->None: 
-        self._vector_storage_config = vector_storage_client
+    def __init__(self, vector_storage_client_config: VectorStorageConfig, authorization_context: AuthorizationContext)->None: 
+        self._vector_storage_config = vector_storage_client_config
         self._authorization_context = authorization_context
 
     def _prepare_request_heaaders(self) -> dict[str, str]:

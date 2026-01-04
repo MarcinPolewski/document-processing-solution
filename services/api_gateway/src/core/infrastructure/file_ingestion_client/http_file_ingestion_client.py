@@ -25,7 +25,7 @@ class HttpFileIngestionClient(FileIngestionClient):
         return {"Authorization": f"Bearer {authorized_user.raw_token}"}
 
     async def ingest_file(self, file, file_name) -> str:
-        url = self._config.ingest_url
+        url = self._config.service_url
         headers = self._prepare_request_heaaders()
         files = {'file': (file_name, file)}
         try:

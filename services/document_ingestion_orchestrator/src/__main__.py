@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 
 from fastapi.responses import JSONResponse
 from auth.errors import MissingAuthenticatedUserError
-from auth.jwt_token_servcie import JWTTokenService
+from auth.jwt_validation_servcie import JwtValidationService
 from auth.authorization_context import AuthorizationContext
 from dependency_injector.wiring import inject,Provide
 import sys
@@ -34,7 +34,7 @@ def wire_dependencies():
 
 @inject
 def setup_app(
-    jwt_token_service:JWTTokenService = Provide[Container.jwt_token_service],
+    jwt_validation_service:JwtValidationService = Provide[Container.jwt_validation_service],
     authorization_context: AuthorizationContext = Provide[Container.authorization_context]
     ) -> FastAPI:
 
@@ -44,7 +44,7 @@ def setup_app(
     # Add middleware - note that app is passed as first parameter
     app.add_middleware(
         JwtTokenMiddleware, 
-        jwt_token_service=jwt_token_service, 
+        jwt_token_service=jwt_validation_service, 
         authorization_context=authorization_context
     )
 

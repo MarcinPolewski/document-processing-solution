@@ -1,4 +1,6 @@
 from __future__ import annotations
+from docling_core.types.io import BytesIO
+from fastapi.datastructures import UploadFile
 from typing import TYPE_CHECKING
 
 from fastapi.exceptions import HTTPException
@@ -11,20 +13,27 @@ if TYPE_CHECKING:
     from core.service_layer.ingestion_service import IngestionService
     from core.api.models import DocumentDigestionRequest
 
-router = APIRouter(prefix="/api/v1", tags=["document-ingestion"])
+router = APIRouter(tags=["document-ingestion"])
 
 
 @router.post("/ingest", status_code=status.HTTP_200_OK, response_model=DocumentDigestionResponse)
 @inject
 async def ingest_document(
-    file_upload_request: DocumentDigestionRequest,
+    file: UploadFile,
     service: IngestionService = Depends(Provide[Container.ingestion_service]),
 ) -> DocumentDigestionResponse:
     try:
-        file_bytes: bytes = await file_upload_request.file.read()
-        service.ingest_document(
-            file_name=file_upload_request.file_name,
-            file=file_bytes
+
+        file_content = await file.read()
+        file_bytes_io = BytesIO(file_content)
+        file_name = file.filename
+
+        if not file_name:
+            raise HTTPException(status_code=400, detail="File name is required")
+
+        await service.ingest_document(
+            file_name=file_name,
+            file=file_bytes_io
         )
             
         return DocumentDigestionResponse(

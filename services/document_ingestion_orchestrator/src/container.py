@@ -1,9 +1,11 @@
+from core.config import VectorStorageConfig
+from core.config import BlobStorageConfig
 from core.infrastructure.blob_storage_client.blob_storage_client_impl import BlobStorageClientImpl
 from core.infrastructure.vector_storage_client.vector_storage_client_impl import VectorStorageClientImpl
 from dependency_injector import containers, providers
 from core.service_layer.ingestion_service import IngestionService
 from core.service_layer.conversion_service import ConversionService
-from auth.jwt_token_servcie import JWTTokenService
+from auth.jwt_validation_servcie import JwtValidationService
 from docling.document_converter import DocumentConverter
 from core.infrastructure.converter.docling_converter import DoclingConverter
 from core.service_layer.chunking_service import ChunkingService
@@ -20,11 +22,14 @@ class Container(containers.DeclarativeContainer):
     # JWT Token Service
     app_config = providers.Singleton(AppConfig)
     jwt_config = providers.Singleton(JwtConfig)
+    blob_storage_client = providers.Singleton(BlobStorageConfig)
+    vector_storage_client_config = providers.Singleton(VectorStorageConfig)
+
     authorization_context = providers.Singleton(AuthorizationContext)
-    jwt_token_service = providers.Singleton(JWTTokenService, jwt_config=jwt_config)
+    jwt_validation_service = providers.Singleton(JwtValidationService, jwt_config=jwt_config)
     
-    vector_store = providers.Singleton(VectorStorageClientImpl)
-    blob_storage = providers.Singleton(BlobStorageClientImpl)
+    vector_store = providers.Singleton(VectorStorageClientImpl, vector_storage_client_config=vector_storage_client_config, authorization_context=authorization_context)
+    blob_storage = providers.Singleton(BlobStorageClientImpl, blob_storage_client=blob_storage_client, authorization_context=authorization_context)
 
     docling = providers.Singleton(DocumentConverter)
     docling_file_converter = providers.Singleton(DoclingConverter, docling_converter=docling)
@@ -38,11 +43,11 @@ class Container(containers.DeclarativeContainer):
 
     ingestion_service = providers.Singleton(
         IngestionService,
-        file_conversion_service=file_conversion_service,
+        conversion_service=file_conversion_service,
         chunking_service=chunking_service,
         embedding_service=embedding_service,
-        vector_store=vector_store,
-        blob_storage=blob_storage,
+        vector_storage_client=vector_store,
+        blob_storage_client=blob_storage,
     )
 
 

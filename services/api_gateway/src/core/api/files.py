@@ -7,24 +7,38 @@ from core.service_layer.file_service import FileService
 from dependency_injector.wiring import Provide, inject
 from io import BytesIO
 from core.api.models.add_file import AddFileResponse, AddFileRequest
+from logging import getLogger
+import asyncio
+import uuid
+
+logger = getLogger(__name__)
 
 router = APIRouter(prefix='/files', tags=['files'])
 
 
 @router.post('/')
+@inject
 async def add_file(
     file: UploadFile,
-    add_file_request: AddFileRequest,
-    file_service: Annotated[FileService, Depends(Provide[Container.file_service])],
+    file_service: FileService = Depends(Provide[Container.file_service]),
 ) -> AddFileResponse:
     try:
         file_content = await file.read()
-        file_bytes_io = BytesIO(file_content)
-        file_name = add_file_request.file_name
-        file_id = await file_service.ingest_file(file=file_bytes_io, file_name=file_name)
+        file_name = file.filename
+
+        if not file_name:
+            raise HTTPException(status_code=400, detail="File name is required")
+
+        # Generate file_id immediately
+        file_id = str(uuid.uuid4())
         
+        # Start processing in background
+        asyncio.create_task(file_service.process_file_in_background(file_content, file_name, file_id))
+        
+        # Return response immediately
         return AddFileResponse(file_id=file_id)
     except Exception as e:
+        logger.error("Error while adding file: %s", e)
         raise HTTPException(status_code=500, detail=str(e))
 
 
