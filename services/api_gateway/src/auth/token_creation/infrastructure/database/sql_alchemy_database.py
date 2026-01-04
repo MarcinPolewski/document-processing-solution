@@ -5,7 +5,7 @@ from sqlalchemy.orm import registry
 
 
 metadata = MetaData()
-
+mapper_registry = registry()
 
 users_table = Table(
     "users",
@@ -19,8 +19,12 @@ users_table = Table(
     Column("updated_at", DateTime(timezone=True), nullable=True),
 )
 
+# Flag to prevent multiple mappings
+_mappers_initialized = False
 
 def run_mappers():
-    mapper_registry = registry()
-    mapper_registry.map_imperatively(User, users_table)
+    global _mappers_initialized
+    if not _mappers_initialized:
+        mapper_registry.map_imperatively(User, users_table)
+        _mappers_initialized = True
     

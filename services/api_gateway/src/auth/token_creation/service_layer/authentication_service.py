@@ -4,11 +4,11 @@ from auth.token_creation.errors import InvalidCredentialsError
 from typing import TYPE_CHECKING
 from pydantic.types import SecretStr
 import secrets
+from auth.token_creation.domain.user import User
 
 if TYPE_CHECKING:
     from pydantic.networks import EmailStr
     from argon2 import PasswordHasher
-    from auth.token_creation.domain.user import User
     from auth.token_creation.infrastructure.uow.sql_alchemy_uow import SqlAlchemyUnitOfWork
     from auth.token_creation.infrastructure.uow.sql_alchemy_uow import SqlAlchemyUnitOfWorkFactory
     from auth.token_creation.infrastructure.repositories.user_repository import UserRepository
@@ -24,24 +24,24 @@ class AuthenticationService:
         self._jwt_service = jwt_service
         self._password_hasher = password_hasher
 
-    async def _hash_password(self, password: SecretStr) -> SecretStr: 
+    async def _hash_password(self, password: SecretStr) -> str: 
         hashed = self._password_hasher.hash(password.get_secret_value())
-        return SecretStr(secret_value=hashed)
+        return hashed
 
-    def _do_passwords_match(self, hashed_password: SecretStr, plain_password:  SecretStr) -> bool:
+    def _do_passwords_match(self, hashed_password: str, plain_password:  SecretStr) -> bool:
         try:
             return self._password_hasher.verify(
-                hashed_password.get_secret_value(),
+                hashed_password,
                 plain_password.get_secret_value()
             )
         except Exception:
             return False
 
-    async def login(self, username: SecretStr, password: SecretStr) -> SecretStr:
+    async def login(self, email: EmailStr, password: SecretStr) -> SecretStr:
         unit_of_work: SqlAlchemyUnitOfWork = await self._unit_of_work_factory()
         
         async with unit_of_work as uow:
-            user: User | None = await uow.user_repository.get_by_email(username.get_secret_value())
+            user: User | None = await uow.user_repository.get_by_email(email)
             if user is None:
                 raise InvalidCredentialsError("Invalid username or password")
             
@@ -58,11 +58,11 @@ class AuthenticationService:
         unit_of_work: SqlAlchemyUnitOfWork = await self._unit_of_work_factory()
 
         async with unit_of_work as uow:
-            existing_user: User | None = await uow.user_repository.get_by_email(username.get_secret_value())
+            existing_user: User | None = await uow.user_repository.get_by_email(email)
             if existing_user is not None:
                 raise InvalidCredentialsError("User already exists")
 
-            hashed_password: SecretStr = await self._hash_password(password)
+            hashed_password: str = await self._hash_password(password)
             new_user = User(
                 id=str(uuid4()),
                 username=username.get_secret_value(),
@@ -72,7 +72,7 @@ class AuthenticationService:
             await uow.user_repository.add(new_user)
             await uow.commit()
 
-        return SecretStr(secret_value="mock_jwt_token_for_" + username.get_secret_value())
+        return SecretStr(secret_value=self._jwt_service.create_token(user=new_user))
     
     async def generate_csrf_token(self) -> str:
          return secrets.token_urlsafe(64)

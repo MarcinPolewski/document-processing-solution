@@ -25,9 +25,9 @@ async def login(
     response: Response,
     auth_service: AuthenticationService = Depends(Provide[Container.authentication_service]),
 )->LoginResponse:
-    # Implement login logic here
+
     try:
-        jwt_token = await auth_service.login(login_request.username, login_request.password)
+        jwt_token = await auth_service.login(login_request.email, login_request.password)
         response.set_cookie(key="session", value=jwt_token.get_secret_value(), httponly=True, secure=True, samesite="lax")
         return LoginResponse(message="Login successful")
     except InvalidCredentialsError as e:

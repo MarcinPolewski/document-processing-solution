@@ -1,13 +1,15 @@
-from dataclasses import dataclass
 from pydantic.networks import EmailStr
-from pydantic import BaseModel, SecretStr 
+from pydantic import SecretStr
+from datetime import datetime
+from dataclasses import dataclass
+from typing import Optional
 
 @dataclass
-class User(BaseModel):
+class User:
     id: str
     username: str
     email: EmailStr
-    hashed_password: SecretStr
-    created_at: str | None = None
-    updated_at: str | None = None 
+    hashed_password: str
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None 
 

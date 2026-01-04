@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import select
 from auth.token_creation.infrastructure.database.sql_alchemy_database import users_table
 from auth.token_creation.domain.user import User
-
+from datetime import datetime, timezone
 if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,9 +16,12 @@ class UserRepository:
         self._session = session
     
     async def add(self, user: User) -> None:
+        user.created_at = datetime.now(tz=timezone.utc)
+        user.updated_at = datetime.now(tz=timezone.utc)
         self._session.add(user)
 
     async def update(self, user: User) -> User:
+        user.updated_at = datetime.now(tz=timezone.utc)
         await self._session.merge(user)
         await self._session.flush()
         await self._session.refresh(user)

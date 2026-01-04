@@ -69,9 +69,9 @@ def run_mappers():
 
 
 def main():
+    run_mappers()  # Configure SQLAlchemy mappers first
     wire_dependencies()
     app: FastAPI = setup_app()
-    run_mappers()
     run_app(app)
 
 
