@@ -44,7 +44,7 @@ services:
       retries: 5
       start_period: 30s
 
-  db:
+  vect_db:
     # Postgres with pgvector extension preinstalled
     image: pgvector/pgvector:0.8.1-pg16
     restart: unless-stopped
@@ -102,6 +102,20 @@ services:
       - azurite
     restart: unless-stopped
 
+  vector-storage-client:
+    build:
+      context: ./services/vector_storage_client
+    container_name: vector-storage-client
+    ports:
+      - "8085:8085"
+    secrets:
+      - vector_storage_client_app_config
+      - vector_database_env
+      - jwt_validation
+    depends_on:
+      - vect_db
+    restart: unless-stopped
+
 volumes:
   azurite_data:
   db_data:
@@ -135,4 +149,7 @@ secrets:
     file: ./.secrets/jwt_public_key.pem
   jwt_secret:
     file: ./.secrets/jwt_secret.txt
-  
+  vector_storage_client_app_config:
+    file: ./.secrets/.env.vector_storage_client_app_config
+  vector_database_env:
+    file: ./.secrets/.env.vector_database_env
