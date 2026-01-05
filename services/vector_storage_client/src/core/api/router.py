@@ -1,4 +1,5 @@
 from __future__ import annotations
+from core.api.models import AddChunkRequest
 from docling_core.types.io import BytesIO
 from fastapi.datastructures import UploadFile
 from typing import TYPE_CHECKING
@@ -7,23 +8,21 @@ from fastapi.exceptions import HTTPException
 from fastapi import APIRouter, Depends, status
 from dependency_injector.wiring import inject, Provide
 from container import Container
-from core.api.models import  DocumentDigestionResponse
+from logging import getLogger
 
-if TYPE_CHECKING:
-    from core.api.models import DocumentDigestionRequest
+logger = getLogger(__name__)
 
 router = APIRouter(tags=["document-ingestion"])
 
 
-@router.post("/ingest", status_code=status.HTTP_200_OK, response_model=DocumentDigestionResponse)
+@router.post("/upload", status_code=status.HTTP_200_OK)
 @inject
 async def ingest_document(
-    file: UploadFile,
-) -> DocumentDigestionResponse:
-    return DocumentDigestionResponse(
-        message="Document ingestion endpoint is operational",
-        file_id="",
-    )
+    add_chunk_request: AddChunkRequest,
+) -> None:
+
+    logger.info("Received request to add chunk to vector storage:\n %s", add_chunk_request.chunk)
+
 
     # try:
     #     file_content = await file.read()

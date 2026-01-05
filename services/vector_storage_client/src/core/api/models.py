@@ -1,10 +1,10 @@
 from pydantic import BaseModel
 from fastapi import UploadFile
 
-class DocumentDigestionRequest(BaseModel):
-    file_name: str 
-    file: UploadFile 
-
-class DocumentDigestionResponse(BaseModel):
-    message: str
+class AddChunkRequest(BaseModel):
     file_id: str
+    chunk: str
+    embedding: list[float]
+
+
+
