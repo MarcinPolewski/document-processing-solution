@@ -1,0 +1,27 @@
+from __future__ import annotations
+from typing import TYPE_CHECKING
+
+from io import BytesIO
+from logging import getLogger
+
+if TYPE_CHECKING:
+    from core.infrastructure.file_ingestion_client.file_ingestion_client import FileIngestionClient
+
+logger = getLogger(__name__)
+
+class FileService:
+    def __init__(self, file_ingestion_client: FileIngestionClient):
+        self._file_ingestion_client = file_ingestion_client
+
+    async def ingest_file(self, file: BytesIO, file_name: str) -> str :
+        file_id= await self._file_ingestion_client.ingest_file(file=file, file_name=file_name)
+        return file_id
+
+    async def process_file_in_background(self, file_content: bytes, file_name: str, file_id: str) -> None:
+        """Process file in background and handle errors"""
+        try:
+            file_bytes_io = BytesIO(file_content)
+            await self._file_ingestion_client.ingest_file(file=file_bytes_io, file_name=file_name)
+            logger.info("File processing completed successfully for file_id: %s", file_id)
+        except Exception as e:
+            logger.error("Background file processing failed for file_id %s: %s", file_id, e)
