@@ -28,7 +28,7 @@ We need to find a way to store files in a blob format.
 
 ## Decision Outcome
 
-Chosen option: azure blob storage in a form of azurite. Worked with it on another project and didnt have any issues. Swapping for official Azure Blob Storage looks easy if we ever want to scale.
+Chosen option: azure blob storage implemented using azurite. Worked with it on another project and didnt have any issues. Swapping for official Azure Blob Storage looks easy if we ever want to scale.
 
 ### Consequences
 
