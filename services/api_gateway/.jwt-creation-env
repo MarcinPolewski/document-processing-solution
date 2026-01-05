@@ -1,0 +1,7 @@
+# JWT Creation Configuration
+JWT_PUBLIC_KEY=your-public-key-here
+JWT_PRIVATE_KEY=your-private-key-here
+JWT_ISSUER=api-gateway
+JWT_AUDIENCE=document-scanner
+JWT_ALGORITHM=RS256
+JWT_TOKEN_EXPIRATION_MINUTES=60

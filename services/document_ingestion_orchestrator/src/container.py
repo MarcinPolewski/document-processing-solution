@@ -1,21 +1,35 @@
+from core.config import VectorStorageConfig
+from core.config import BlobStorageConfig
+from core.infrastructure.blob_storage_client.blob_storage_client_impl import BlobStorageClientImpl
+from core.infrastructure.vector_storage_client.vector_storage_client_impl import VectorStorageClientImpl
 from dependency_injector import containers, providers
-from service_layer.ingestion_service import IngestionService
-from service_layer.conversion_service import ConversionService
+from core.service_layer.ingestion_service import IngestionService
+from core.service_layer.conversion_service import ConversionService
+from auth.jwt_validation_servcie import JwtValidationService
 from docling.document_converter import DocumentConverter
-from infrastructure.converter.docling_converter import DoclingConverter
-from infrastructure.blob_storage_code_interface import BlobStorageCodeInterface
-from infrastructure.vector_storage_code_interface import VectorStoreCodeInterface
-from service_layer.chunking_service import ChunkingService
-from infrastructure.chunker.langchain_recursive_chunker import LangChainRecursiveChunker
-from infrastructure.embedding_model.sentence_transformers_embedding_model import (
+from core.infrastructure.converter.docling_converter import DoclingConverter
+from core.service_layer.chunking_service import ChunkingService
+from core.infrastructure.chunker.langchain_recursive_chunker import LangChainRecursiveChunker
+from core.infrastructure.embedding_model.sentence_transformers_embedding_model import (
     SentenceTransformersEmbeddingModel,
 )
-from service_layer.embeding_service import EmbeddingService
-
+from core.service_layer.embeding_service import EmbeddingService
+from auth.config import JwtConfig
+from auth.authorization_context import AuthorizationContext
+from app_config import AppConfig
 
 class Container(containers.DeclarativeContainer):
-    vector_store = providers.Singleton(VectorStoreCodeInterface)
-    blob_storage = providers.Singleton(BlobStorageCodeInterface)
+    # JWT Token Service
+    app_config = providers.Singleton(AppConfig)
+    jwt_config = providers.Singleton(JwtConfig)
+    blob_storage_client = providers.Singleton(BlobStorageConfig)
+    vector_storage_client_config = providers.Singleton(VectorStorageConfig)
+
+    authorization_context = providers.Singleton(AuthorizationContext)
+    jwt_validation_service = providers.Singleton(JwtValidationService, jwt_config=jwt_config)
+    
+    vector_store = providers.Singleton(VectorStorageClientImpl, vector_storage_client_config=vector_storage_client_config, authorization_context=authorization_context)
+    blob_storage = providers.Singleton(BlobStorageClientImpl, blob_storage_client=blob_storage_client, authorization_context=authorization_context)
 
     docling = providers.Singleton(DocumentConverter)
     docling_file_converter = providers.Singleton(DoclingConverter, docling_converter=docling)
@@ -29,14 +43,15 @@ class Container(containers.DeclarativeContainer):
 
     ingestion_service = providers.Singleton(
         IngestionService,
-        file_conversion_service=file_conversion_service,
+        conversion_service=file_conversion_service,
         chunking_service=chunking_service,
         embedding_service=embedding_service,
-        vector_store=vector_store,
-        blob_storage=blob_storage,
+        vector_storage_client=vector_store,
+        blob_storage_client=blob_storage,
     )
 
 
 def inject_dependencies() -> None:
     container = Container()
-    container.wire(modules=['api.router'])
+    container.wire(modules=['core.api.router'])
+    container.wire(modules=['__main__'])
