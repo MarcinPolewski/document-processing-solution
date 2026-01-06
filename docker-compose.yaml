@@ -54,7 +54,7 @@ services:
     environment:
       POSTGRES_USER_FILE: /run/secrets/db_user_login
       POSTGRES_PASSWORD_FILE: /run/secrets/db_user_password
-      POSTGRES_DB: vector_db
+      POSTGRES_DB: vect_db
       # Optimize for vector operations
       POSTGRES_INITDB_ARGS: "--data-checksums"
     command: >
@@ -69,13 +69,13 @@ services:
       -c default_statistics_target=100
     volumes:
       - vector_db_data:/var/lib/postgresql/data
-      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+      - ./services/vector_db/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
     ports:
       - "5432:5432"
     # Ensure shared memory is sufficient for parallel index builds
     shm_size: 128MB
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $(cat /run/secrets/db_user_login) -d vector_db"]
+      test: ["CMD-SHELL", "pg_isready -U $(cat /run/secrets/db_user_login) -d vect_db"]
       interval: 30s
       timeout: 10s
       retries: 5

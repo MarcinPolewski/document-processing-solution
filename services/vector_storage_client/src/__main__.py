@@ -59,8 +59,14 @@ def setup_app(
 def run_app(app: FastAPI, app_config: AppConfig = Provide[Container.app_config]):
     uvicorn.run(app, host=app_config.host, port=app_config.port)
 
+def run_orm_mappers():
+    from core.infrastructure.database.sql_alchemy_database import run_mappers as run_core_mappers
+
+    run_core_mappers()
+    logger.info("ORM mappers initialized successfully.")
 
 def main():
+    run_orm_mappers()  # Run mappers FIRST
     wire_dependencies()
     app: FastAPI = setup_app()
     run_app(app)

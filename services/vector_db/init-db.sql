@@ -1,15 +1,19 @@
 -- Initialize pgvector extension
 CREATE EXTENSION IF NOT EXISTS vector;
 
+
+-- Create database
+-- CREATE DATABASE IF NOT EXISTS vect_db;
+
 -- Create a sample table for document embeddings
 CREATE TABLE IF NOT EXISTS document_embeddings (
     id SERIAL PRIMARY KEY,
-    document_id VARCHAR(255) NOT NULL,
-    chunk_id VARCHAR(255),
-    content TEXT,
+    file_id VARCHAR(255) NOT NULL,
+    chunk_text TEXT,
     embedding vector(384), -- Adjust dimension based on your embedding model
     metadata JSONB,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Create an index for similarity search (HNSW is generally faster for high-dimensional vectors)

@@ -30,7 +30,7 @@ async def test_sending_document_for_processing(base_url: str):
             password=password
         ) 
 
-        # response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
+        response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
         register_response = response.json()
 
         # ======= login =======
