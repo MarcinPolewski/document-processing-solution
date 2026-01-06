@@ -8,7 +8,7 @@ import io
 from pathlib import Path
 
 @pytest.mark.asyncio
-async def test_auth_flow(base_url: str):
+async def test_sending_document_for_processing(base_url: str):
     email = "tesaasdtttt@email.com"
     password = "secuaasrepassworddddd"
     username = "tesaastuserrrasdfasdf"
@@ -30,7 +30,7 @@ async def test_auth_flow(base_url: str):
             password=password
         ) 
 
-        # response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
+        response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
         register_response = response.json()
 
         # ======= login =======

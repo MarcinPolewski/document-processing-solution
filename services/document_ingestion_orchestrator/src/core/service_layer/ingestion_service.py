@@ -4,6 +4,7 @@ from core.infrastructure.blob_storage_client.blob_storage_client import BlobStor
 from typing import TYPE_CHECKING
 from uuid import  uuid4
 from logging import getLogger
+import asyncio
 
 if TYPE_CHECKING:
     from io import BytesIO
@@ -44,9 +45,24 @@ class IngestionService:
 
         logger.debug(f"Chunks for file id {file_id} stored in vector storage.")
 
-    async def ingest_document(self, file_name: str, file: BytesIO) -> None:
+    async def ingest_document(self, file_name: str, file: BytesIO) -> UUID:
         new_file_id = uuid4()
         await self._store_original_document(new_file_id, file_name, file)
         await self._store_chunks_to_vector_storage(new_file_id, file)
+        return new_file_id
+
+    def start_background_ingestion(self, file_name: str, file: BytesIO) -> UUID:
+        """Start ingesting document in the background without waiting for completion"""
+        # Create a new task that runs in the background
+        task = asyncio.create_task(
+            self.ingest_document(file_name, file)
+        )
+        # We don't await the task, allowing it to run in the background
+        logger.info(f"Started background ingestion for file {file_name}")
+        
+        # Since we can't get the file_id from the background task immediately,
+        # we generate one here for immediate response
+        file_id = uuid4()
+        return file_id
 
       

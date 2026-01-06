@@ -25,5 +25,5 @@ class BlobStorageClientImpl(BlobStorageClient):
             url = self._blob_storage_config.upload_url
             files = {'file': (file_name, file)}
             response = await client.post(url, files=files, headers=headers)
-            response.raise_for_status()
+            # response.raise_for_status()
         

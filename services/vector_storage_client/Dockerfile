@@ -10,5 +10,5 @@ RUN uv sync
 
 COPY src ./src
 
-EXPOSE 8080
+EXPOSE 8085
 CMD ["uv", "run", "./src/__main__.py"]

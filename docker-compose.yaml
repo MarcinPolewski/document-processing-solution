@@ -44,7 +44,7 @@ services:
       retries: 5
       start_period: 30s
 
-  db:
+  vect_db:
     # Postgres with pgvector extension preinstalled
     image: pgvector/pgvector:0.8.1-pg16
     restart: unless-stopped
@@ -54,7 +54,7 @@ services:
     environment:
       POSTGRES_USER_FILE: /run/secrets/db_user_login
       POSTGRES_PASSWORD_FILE: /run/secrets/db_user_password
-      POSTGRES_DB: vector_db
+      POSTGRES_DB: vect_db
       # Optimize for vector operations
       POSTGRES_INITDB_ARGS: "--data-checksums"
     command: >
@@ -69,13 +69,13 @@ services:
       -c default_statistics_target=100
     volumes:
       - vector_db_data:/var/lib/postgresql/data
-      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+      - ./services/vector_db/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
     ports:
       - "5432:5432"
     # Ensure shared memory is sufficient for parallel index builds
     shm_size: 128MB
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $(cat /run/secrets/db_user_login) -d vector_db"]
+      test: ["CMD-SHELL", "pg_isready -U $(cat /run/secrets/db_user_login) -d vect_db"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -100,6 +100,20 @@ services:
       - ./services/blob_storage_client/src/.env
     depends_on:
       - azurite
+    restart: unless-stopped
+
+  vector-storage-client:
+    build:
+      context: ./services/vector_storage_client
+    container_name: vector-storage-client
+    ports:
+      - "8085:8085"
+    secrets:
+      - vector_storage_client_app_config
+      - vector_database_env
+      - jwt_validation
+    depends_on:
+      - vect_db
     restart: unless-stopped
 
 volumes:
@@ -135,4 +149,7 @@ secrets:
     file: ./.secrets/jwt_public_key.pem
   jwt_secret:
     file: ./.secrets/jwt_secret.txt
-  
+  vector_storage_client_app_config:
+    file: ./.secrets/.env.vector_storage_client_app_config
+  vector_database_env:
+    file: ./.secrets/.env.vector_database_env

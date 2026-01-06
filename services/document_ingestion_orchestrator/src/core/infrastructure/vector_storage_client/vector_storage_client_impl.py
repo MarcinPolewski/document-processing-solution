@@ -5,6 +5,8 @@ from logging import getLogger
 import httpx
 
 if TYPE_CHECKING:
+    from httpx import Response
+
     from uuid import UUID
     from auth.authorization_context import AuthorizationContext
     from core.config import VectorStorageConfig
@@ -30,6 +32,8 @@ class VectorStorageClientImpl(VectorStorageClient):
                 "chunk": chunk,
                 "embedding": embedding
             }
-            response = await client.post(url, json=payload, headers=headers)
+            response: Response = await client.post(url, json=payload, headers=headers)
+            if response.status_code != 200:
+                logger.error(f"Failed to store vector for file_id {file_id}. Status code: {response.status_code}, Response: {response.text} details. ")
             response.raise_for_status()
         
