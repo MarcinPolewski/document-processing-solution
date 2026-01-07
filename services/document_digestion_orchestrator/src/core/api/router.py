@@ -8,15 +8,15 @@ from fastapi.exceptions import HTTPException
 from fastapi import APIRouter, Depends, status
 from dependency_injector.wiring import inject, Provide
 from container import Container
+from core.api.models import FindChunksRequest, FindChunksResponse
 
 if TYPE_CHECKING:
     from core.service_layer.digestion_service import DigestionService
-    from core.api.models import FindChunksRequest, FindChunksResponse
 
 router = APIRouter(tags=["document-ingestion"])
 
 
-@router.post("/find-chunks")
+@router.post("/find-chunks/")
 @inject
 async def find_chunk(
     find_chunk_request: FindChunksRequest,

@@ -33,7 +33,7 @@ class Container(containers.DeclarativeContainer):
 
     digestion_service = providers.Singleton(
         DigestionService,
-        embedding_service=embedding_model,
+        embedding_model=embedding_model,
         vector_storage_client=vector_store,
         blob_storage_client=blob_storage,
 

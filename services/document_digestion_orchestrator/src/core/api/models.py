@@ -16,6 +16,6 @@ class ChunkDTO(BaseModel):
 
 
 class FindChunksResponse(BaseModel): 
-    chunks: list[ChunkDTO]
+    chunks: list[str]
     limit: int 
     offset: int
