@@ -1,4 +1,5 @@
 import streamlit as st
+import time
 
 
 def app(go_to):
@@ -20,15 +21,96 @@ def app(go_to):
             background-color: #F9562E !important;
             color: black !important;
         }
+
+        div[data-testid="stFileUploader"] span{
+            color: black !important;
+            fill: black !important;
+            stroke: black !important;
+        }
+
+        div[data-testid="stFileUploader"] button {
+            background-color: transparent !important;
+            color: #0FA4A9 !important;
+            border: 2px solid #0FBAC0 !important;
+            border-radius: 12px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        div[data-testid="stFileUploader"] button:hover {
+            background-color: #0FBAC0 !important;
+            color: black !important;
+        }
+
+        div[data-testid="stFileUploader"] > label {
+            color: white !important;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        div[data-testid="stFileUploader"] svg {
+            fill: #F9562E !important;
+            stroke: none !important;
+            width: 50px;
+            height: 50px;
+        }
+
+        div[data-testid="stFileUploader"] li button {
+            background-color: transparent !important;
+            border: 1px solid #F9562E !important;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            padding: 0px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.2s ease-in-out;
+        }
+
+        div[data-testid="stFileUploader"] li button:hover {
+            background-color: #F9562E !important;
+            color: black !important;
+            border-radius: 8px !important;
+            padding: 0px !important;
+        }
+
+        div[data-testid="stFileUploader"] li button:hover svg {
+            fill: black !important;
+            stroke: none;
+        }
         </style>
         """,
         unsafe_allow_html=True
     )
 
-    st.title("Upload your files")
+    if "uploaded_file" not in st.session_state:
+        st.session_state.uploaded_file = None
 
-    st.file_uploader("Upload file")
+    col_title, col_close = st.columns([10, 2])
+    with col_title:
+        st.title("Upload your files")
+    with col_close:
+        if st.button("Close"):
+            go_to("main")
 
-    st.markdown("---")
-    if st.button("close"):
-        go_to("main")
+    st.markdown('<hr style="border:none;height:1px;background-color:#0FBAC0;margin:20px 0;">', unsafe_allow_html=True)
+
+    uploaded_file = st.file_uploader("Upload file")
+
+    if uploaded_file:
+        st.session_state.uploaded_file = uploaded_file
+
+        st.markdown(
+            '<hr style="border:none;height:1px;background-color:#0FBAC0;margin:20px 0;">', unsafe_allow_html=True)
+
+        add_file_placeholder = st.empty()
+        if add_file_placeholder.button("Add file"):
+            success_placeholder = st.empty()
+            success_placeholder.success(f"File '{uploaded_file.name}' added successfully!")
+
+            time.sleep(2)
+            success_placeholder.empty()
+
+            st.session_state.uploaded_file = None
