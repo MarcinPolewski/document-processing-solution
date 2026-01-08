@@ -43,7 +43,14 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
-
+  gui:
+    build: ./gui/streamlit_app
+    container_name: streamlit-gui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api_gateway
+    restart: unless-stopped
   vect_db:
     # Postgres with pgvector extension preinstalled
     image: pgvector/pgvector:0.8.1-pg16
