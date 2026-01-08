@@ -1,5 +1,6 @@
 import streamlit as st
 import time
+from api.files_api import upload_file
 
 
 def app(go_to):
@@ -108,10 +109,16 @@ def app(go_to):
 
         add_file_placeholder = st.empty()
         if add_file_placeholder.button("Add file"):
-            success_placeholder = st.empty()
-            success_placeholder.success(f"File '{uploaded_file.name}' added successfully!")
-
-            time.sleep(2)
-            success_placeholder.empty()
-
-            st.session_state.uploaded_file = None
+            try:
+                upload_file(
+                    st.session_state.uploaded_file,
+                    st.session_state.token,
+                    st.session_state.cookies
+                )
+                success_placeholder = st.empty()
+                success_placeholder.success(f"File '{st.session_state.uploaded_file.name}' added successfully!")
+                time.sleep(2)
+                success_placeholder.empty()
+                st.session_state.uploaded_file = None
+            except Exception as e:
+                st.error(str(e))

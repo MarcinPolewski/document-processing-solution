@@ -68,6 +68,7 @@ def app(go_to):
         try:
             data = login(st.session_state.session, email, password)
             st.session_state.token = data["token"]
+            st.session_state.cookies = data["cookies"]
             st.session_state.is_authenticated = True
             go_to("main")
         except Exception as e:
