@@ -7,8 +7,7 @@ def app(go_to):
         <style>
         div.stButton > button:first-child {
             background-color: transparent !important;
-            color: #F9562E !important;
-            border: 1px solid #F9562E !important;
+            border: 1px solid #FF8E81 !important;
             border-radius: 12px;
             padding: 10px 24px;
             font-size: 16px;
@@ -17,7 +16,8 @@ def app(go_to):
         }
 
         div.stButton > button:first-child:hover {
-            background-color: #F9562E !important;
+            background-color: #DE5141 !important;
+            border: 1px solid #DE5141 !important;
             color: black !important;
         }
 
@@ -53,7 +53,7 @@ def app(go_to):
     )
     st.title("Log in")
 
-    st.markdown('<hr style="border:none;height:1px;background-color:#27E3E9;margin:20px 0;">', unsafe_allow_html=True)
+    st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
 
     st.text_input("Login")
     st.text_input("Password", type="password")

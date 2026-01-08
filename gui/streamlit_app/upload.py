@@ -8,8 +8,7 @@ def app(go_to):
         <style>
         div.stButton > button:first-child {
             background-color: transparent !important;
-            color: #F9562E !important;
-            border: 1px solid #F9562E !important;
+            border: 1px solid #FF8E81 !important;
             border-radius: 12px;
             padding: 10px 24px;
             font-size: 16px;
@@ -18,7 +17,8 @@ def app(go_to):
         }
 
         div.stButton > button:first-child:hover {
-            background-color: #F9562E !important;
+            background-color: #DE5141 !important;
+            border: 1px solid #DE5141 !important;
             color: black !important;
         }
 
@@ -30,8 +30,8 @@ def app(go_to):
 
         div[data-testid="stFileUploader"] button {
             background-color: transparent !important;
-            color: #0FA4A9 !important;
-            border: 2px solid #0FBAC0 !important;
+            color: black !important;
+            border: 2px solid #FF8E81 !important;
             border-radius: 12px;
             padding: 8px 16px;
             cursor: pointer;
@@ -40,7 +40,8 @@ def app(go_to):
         }
 
         div[data-testid="stFileUploader"] button:hover {
-            background-color: #0FBAC0 !important;
+            background-color: #DE5141 !important;
+            border: 2px solid #DE5141 !important;
             color: black !important;
         }
 
@@ -51,7 +52,7 @@ def app(go_to):
         }
 
         div[data-testid="stFileUploader"] svg {
-            fill: #F9562E !important;
+            fill: #DE5141 !important;
             stroke: none !important;
             width: 50px;
             height: 50px;
@@ -59,7 +60,7 @@ def app(go_to):
 
         div[data-testid="stFileUploader"] li button {
             background-color: transparent !important;
-            border: 1px solid #F9562E !important;
+            border: 1px solid #FF8E81 !important;
             border-radius: 8px !important;
             font-size: 14px !important;
             padding: 0px !important;
@@ -70,8 +71,8 @@ def app(go_to):
         }
 
         div[data-testid="stFileUploader"] li button:hover {
-            background-color: #F9562E !important;
-            color: black !important;
+            background-color: #DE5141 !important;
+            border: 1px solid #DE5141 !important;
             border-radius: 8px !important;
             padding: 0px !important;
         }
@@ -95,7 +96,7 @@ def app(go_to):
         if st.button("Close"):
             go_to("main")
 
-    st.markdown('<hr style="border:none;height:1px;background-color:#0FBAC0;margin:20px 0;">', unsafe_allow_html=True)
+    st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
 
     uploaded_file = st.file_uploader("Upload file")
 
@@ -103,7 +104,7 @@ def app(go_to):
         st.session_state.uploaded_file = uploaded_file
 
         st.markdown(
-            '<hr style="border:none;height:1px;background-color:#0FBAC0;margin:20px 0;">', unsafe_allow_html=True)
+            '<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
 
         add_file_placeholder = st.empty()
         if add_file_placeholder.button("Add file"):

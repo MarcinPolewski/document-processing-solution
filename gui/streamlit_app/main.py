@@ -19,8 +19,7 @@ def app(go_to):
         }
 
         div.stButton > button:hover {
-            # background-color: rgba(202, 69, 36, 0.08) !important;
-            color: #F9562E !important;
+            color: #FF8E81 !important;
         }
 
         div[data-testid="stTextInput"] input {
@@ -66,7 +65,7 @@ def app(go_to):
             go_to("log_in")
         st.markdown('</div>', unsafe_allow_html=True)
 
-    st.markdown('<hr style="border:none;height:1px;background-color:#26F6FD;margin:20px 0;">', unsafe_allow_html=True)
+    st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
 
     query = st.text_input("Search a phrase", key="Search...")
     if query:
