@@ -1,5 +1,6 @@
 import streamlit as st
 from api.auth_api import register
+import requests
 
 
 def app(go_to):
@@ -52,6 +53,10 @@ def app(go_to):
         """,
         unsafe_allow_html=True
     )
+
+    if "session" not in st.session_state:
+        st.session_state.session = requests.Session()
+
     st.title("Sign up")
 
     st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
@@ -62,12 +67,9 @@ def app(go_to):
 
     if st.button("Sign up"):
         try:
-            data = register(username, email, password)
-
+            data = register(st.session_state.session, username, email, password)
             st.session_state.token = data["token"]
             st.session_state.is_authenticated = True
-
             go_to("main")
-
         except Exception as e:
             st.error(str(e))

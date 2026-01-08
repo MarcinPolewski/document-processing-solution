@@ -1,4 +1,5 @@
 import streamlit as st
+import requests
 
 
 def app(go_to):
@@ -62,6 +63,9 @@ def app(go_to):
     with log_out_button:
         st.markdown('<div style="text-align: center;">', unsafe_allow_html=True)
         if st.button("Log out", use_container_width=True):
+            st.session_state.session = requests.Session()
+            st.session_state.is_authenticated = False
+            st.session_state.token = None
             go_to("home")
         st.markdown('</div>', unsafe_allow_html=True)
 

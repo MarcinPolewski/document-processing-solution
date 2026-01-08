@@ -9,19 +9,29 @@ def get_csrf_token(session: requests.Session) -> str:
     return resp.json()["token"]
 
 
-def register(username: str, email: str, password: str) -> dict:
-    with requests.Session() as session:
-        csrf_token = get_csrf_token(session)
+def register(session: requests.Session, username: str, email: str, password: str) -> dict:
+    csrf_token = get_csrf_token(session)
+    headers = {"X-CSRF-Token": csrf_token}
 
-        headers = {"X-CSRF-Token": csrf_token}
+    response = session.post(
+        f"{BASE_URL}/auth/register",
+        json={"username": username, "email": email, "password": password},
+        headers=headers
+    )
 
-        response = session.post(
-            f"{BASE_URL}/auth/register",
-            json={"username": username, "email": email, "password": password},
-            headers=headers
-        )
+    response.raise_for_status()
+    return response.json()
 
-        if response.status_code != 200:
-            raise Exception(response.text)
 
-        return response.json()
+def login(session: requests.Session, email: str, password: str) -> dict:
+    csrf_token = get_csrf_token(session)
+    headers = {"X-CSRF-Token": csrf_token}
+
+    response = session.post(
+        f"{BASE_URL}/auth/login",
+        json={"email": email, "password": password},
+        headers=headers
+    )
+
+    response.raise_for_status()
+    return response.json()
