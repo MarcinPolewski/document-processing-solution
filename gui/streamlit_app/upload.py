@@ -89,10 +89,10 @@ def app(go_to):
     if "uploaded_file" not in st.session_state:
         st.session_state.uploaded_file = None
 
-    title, close_button = st.columns([10, 2])
-    with title:
+    col_title, col_close = st.columns([10, 2])
+    with col_title:
         st.title("Upload your files")
-    with close_button:
+    with col_close:
         if st.button("Close"):
             go_to("main")
 

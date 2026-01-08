@@ -51,12 +51,12 @@ def app(go_to):
         """,
         unsafe_allow_html=True
     )
-    st.title("Log in")
+    st.title("Login")
 
     st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
 
     st.text_input("Login")
     st.text_input("Password", type="password")
 
-    if st.button("Log in"):
+    if st.button("login"):
         go_to("main")

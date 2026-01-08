@@ -2,11 +2,13 @@ import streamlit as st
 import main
 import files
 import upload
-import log_in
+import login
+import home
+import register
 
 
 if "page" not in st.session_state:
-    st.session_state.page = "log_in"
+    st.session_state.page = "home"
 
 
 def go_to(page_name):
@@ -17,7 +19,11 @@ if st.session_state.page == "main":
     main.app(go_to)
 elif st.session_state.page == "upload":
     upload.app(go_to)
-elif st.session_state.page == "log_in":
-    log_in.app(go_to)
+elif st.session_state.page == "login":
+    login.app(go_to)
 elif st.session_state.page == "files":
     files.app(go_to)
+elif st.session_state.page == "home":
+    home.app(go_to)
+elif st.session_state.page == "register":
+    register.app(go_to)

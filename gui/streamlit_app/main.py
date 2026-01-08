@@ -62,7 +62,7 @@ def app(go_to):
     with log_out_button:
         st.markdown('<div style="text-align: center;">', unsafe_allow_html=True)
         if st.button("Log out", use_container_width=True):
-            go_to("log_in")
+            go_to("home")
         st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
