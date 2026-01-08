@@ -2,8 +2,59 @@ import streamlit as st
 
 
 def app(go_to):
+    st.markdown(
+        """
+        <style>
+        div.stButton > button:first-child {
+            background-color: transparent !important;
+            color: #F9562E !important;
+            border: 1px solid #F9562E !important;
+            border-radius: 12px;
+            padding: 10px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        div.stButton > button:first-child:hover {
+            background-color: #F9562E !important;
+            color: black !important;
+        }
+
+        div[data-testid="stTextInput"] input {
+            color: black !important;
+            caret-color: black !important;
+        }
+
+        div[data-testid="stTextInput"] input::placeholder {
+            color: black !important;
+            font-style: italic;
+        }
+
+        div[data-testid="stTextInput"] input:focus {
+            box-shadow: 10 10 10px #CA4524 !important;
+        }
+
+        div[data-testid="stTextInput"] button {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: black !important;
+        }
+
+        div[data-testid="stTextInput"] button svg {
+            fill: black !important;
+            stroke: black !important;
+        }
+
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
     st.title("Log in")
-    st.markdown("---")
+
+    st.markdown('<hr style="border:none;height:1px;background-color:#27E3E9;margin:20px 0;">', unsafe_allow_html=True)
+
     st.text_input("Login")
     st.text_input("Password", type="password")
 
