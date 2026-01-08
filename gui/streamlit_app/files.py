@@ -24,8 +24,17 @@ def app(go_to):
         """,
         unsafe_allow_html=True
     )
+    file_list = {"file_1.pdf", "file_2.png", "file_3.png"}
 
-    st.write("files")
-    st.markdown("---")
-    if st.button("close"):
-        go_to("main")
+    title, close_button = st.columns([10, 2])
+    with title:
+        st.title("Your files")
+    with close_button:
+        if st.button("Close"):
+            go_to("main")
+
+    st.markdown('<hr style="border:none;height:1px;background-color:#0FBAC0;margin:20px 0;">', unsafe_allow_html=True)
+
+    for file in file_list:
+        st.write(file)
+        st.divider()
