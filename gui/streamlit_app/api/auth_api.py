@@ -34,4 +34,5 @@ def login(session: requests.Session, email: str, password: str) -> dict:
     )
 
     response.raise_for_status()
-    return response.json()
+    data = response.json()
+    return {"token": data["token"], "cookies": session.cookies}
