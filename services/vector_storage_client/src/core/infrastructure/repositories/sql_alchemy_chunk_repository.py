@@ -1,11 +1,11 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
-from sqlalchemy import select, func
+from sqlalchemy import select, func, text
 
+from core.domain.chunk import Chunk
 from datetime import datetime, timezone
 if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession
-    from core.domain.chunk import Chunk
 
 class ChunkRepositoryFactory:
     def __call__(self, async_session: AsyncSession)->ChunkRepository:
@@ -28,11 +28,14 @@ class ChunkRepository:
     #     await self._session.refresh(chunk)
     #     return chunk
 
-    async def find_by_embedding(self, embedding: list[float], top_k: int) -> list[Chunk]:
+    async def find_by_embedding(self, embedding: list[float], offset:int, limit: int) -> list[Chunk]:
+        embedding_str = f"[{','.join(map(str, embedding))}]"
+        
         stmt = (
             select(Chunk)
-            .order_by(func.cosine_distance(Chunk.embedding, embedding))
-            .limit(top_k)
+            .order_by(text(f"cosine_distance(embedding, '{embedding_str}'::vector)"))
+            .limit(limit)
+            .offset(offset)
         )
         result = await self._session.execute(stmt)
         chunks = list(result.scalars().all())
