@@ -146,6 +146,16 @@ services:
       timeout: 10s
       retries: 5
 
+  file_metadata_storage_client:
+    build: ./services/file_metadata_storage_client
+    depends_on:
+      file_metadata_db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://user:password@file_metadata_db:5432/file_metadata_db
+    ports:
+      - "8003:8000"
+
 volumes:
   azurite_data:
   db_data:
