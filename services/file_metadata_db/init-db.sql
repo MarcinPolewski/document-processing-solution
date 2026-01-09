@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS files (
     content_type VARCHAR,
     blob_url VARCHAR,
     processing_status VARCHAR NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE,
     updated_at TIMESTAMP WITH TIME ZONE
 );
 

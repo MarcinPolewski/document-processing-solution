@@ -1,0 +1,48 @@
+from domain.generic_file_metadata_db_client import GenericFileMetadataDBClient
+from domain.file_metadata import FileMetadata
+from file_metadata_model import FileMetadataORM
+from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.future import select
+
+
+def to_orm(file: FileMetadata) -> FileMetadataORM:
+    return FileMetadataORM(
+        id=file.id,
+        user_id=file.user_id,
+        filename=file.filename,
+        content_type=file.content_type,
+        blob_url=file.blob_url,
+        processing_status=file.processing_status,
+        created_at=file.created_at,
+        updated_at=file.updated_at,
+    )
+
+
+def to_domain(file_orm: FileMetadataORM) -> FileMetadata:
+    return FileMetadata(
+        id=file_orm.id,
+        user_id=file_orm.user_id,
+        filename=file_orm.filename,
+        content_type=file_orm.content_type,
+        blob_url=file_orm.blob_url,
+        processing_status=file_orm.processing_status,
+        created_at=file_orm.created_at,
+        updated_at=file_orm.updated_at,
+    )
+
+
+class FileMetadataDBClient(GenericFileMetadataDBClient):
+    def __init__(self, db_url: str) -> None:
+        self.engine = create_async_engine(db_url, echo=True)
+        self.Session = sessionmaker(self.engine, class_=AsyncSession, expire_on_commit=False)
+
+    async def add_file(self, file: FileMetadata) -> None:
+        async with self.Session() as session:
+            session.add(file)
+            await session.commit()
+
+    async def get_user_files(self, user_id: str) -> list[FileMetadata]:
+        async with self.Session() as session:
+            result = await session.execute(select(FileMetadata).where(FileMetadata.user_id == user_id))
+            return result.scalars().all()
