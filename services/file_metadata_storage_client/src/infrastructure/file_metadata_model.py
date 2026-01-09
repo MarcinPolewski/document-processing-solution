@@ -1,5 +1,7 @@
 from sqlalchemy import Column, String, DateTime, func
 from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.dialects.postgresql import UUID
+import uuid
 
 Base = declarative_base()
 
@@ -7,7 +9,7 @@ Base = declarative_base()
 class FileMetadataORM(Base):
     __tablename__ = 'files'
 
-    id = Column(String, primary_key=True)
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = Column(String, nullable=False)
     filename = Column(String, nullable=False)
     content_type = Column(String, nullable=True)

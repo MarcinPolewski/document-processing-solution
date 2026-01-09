@@ -4,6 +4,9 @@ from file_metadata_model import FileMetadataORM
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.future import select
+from sqlalchemy import update
+import datetime
+import uuid
 
 
 def to_orm(file: FileMetadata) -> FileMetadataORM:
@@ -48,3 +51,26 @@ class FileMetadataDBClient(GenericFileMetadataDBClient):
             result = await session.execute(select(FileMetadataORM).where(FileMetadataORM.user_id == user_id))
             files_orm = result.scalars().all()
             return [to_domain(f) for f in files_orm]
+
+    async def get_file_by_id(self, file_id: uuid.UUID) -> FileMetadata | None:
+        async with self.Session() as session:
+            result_file = await session.execute(select(FileMetadataORM).where(FileMetadataORM.id == file_id))
+            file_orm = result_file.scalars().first()
+            if file_orm is None:
+                return None
+            return to_domain(file_orm)
+
+    async def update_file(self, file: FileMetadata) -> None:
+        async with self.Session() as session:
+            await session.execute(
+                update(FileMetadataORM)
+                .where(FileMetadataORM.id == file.id)
+                .values(
+                    filename=file.filename,
+                    content_type=file.content_type,
+                    blob_url=file.blob_url,
+                    processing_status=file.processing_status,
+                    updated_at=file.updated_at or datetime.now()
+                )
+            )
+            await session.commit()

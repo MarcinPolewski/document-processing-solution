@@ -27,3 +27,11 @@ class FileMetadataService:
 
     async def get_user_files(self, user_id: str) -> List[FileMetadata]:
         return await self._db_client.get_user_files(user_id)
+
+    async def update_processing_status(self, file_id: uuid.UUID, status: str) -> None:
+        file = await self._db_client.get_file_by_id(file_id)
+        if not file:
+            raise ValueError("File not found")
+        file.processing_status = status
+        file.updated_at = datetime.now()
+        await self._db_client.update_file(file)

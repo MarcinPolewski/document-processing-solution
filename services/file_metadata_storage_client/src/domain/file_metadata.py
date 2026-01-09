@@ -1,11 +1,12 @@
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional
+import uuid
 
 
 @dataclass
 class FileMetadata:
-    id: int
+    id: uuid.UUID
     user_id: int
     filename: str
     content_type: Optional[str] = None
