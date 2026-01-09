@@ -28,3 +28,10 @@ class ChunkService:
         
     def add_chunk_as_background_task(self, file_id: str, chunk: str, embedding: list[float]) -> None:
         asyncio.create_task(self.add_chunk(file_id, chunk, embedding))
+
+    async def find_chunks(self, embedding: list[float], limit: int, offset: int) -> list[Chunk]:
+        unit_of_work: SqlAlchemyUnitOfWork = await self._unit_of_work_factory()
+
+        async with unit_of_work as uow:
+            result = await uow.chunks.find_by_embedding(embedding=embedding, limit=limit, offset=offset)
+            return result 

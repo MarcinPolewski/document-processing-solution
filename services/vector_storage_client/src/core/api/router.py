@@ -1,4 +1,5 @@
 from __future__ import annotations
+from core.api.models import SearchChunksRequest
 from docling_core.types.io import BytesIO
 from fastapi.datastructures import UploadFile
 from typing import TYPE_CHECKING
@@ -29,3 +30,28 @@ async def ingest_document(
     service.add_chunk_as_background_task(**add_chunk_request.model_dump())
 
  
+@router.post("/get-chunks-by-embedding/")
+@inject
+async def get_chunks_by_embedding(
+    search_request: SearchChunksRequest = Body(...),
+    service: ChunkService = Depends(Provide[Container.chunk_service])
+) -> list:
+    # For now, return properly structured mock data until the service is implemented
+    chunks = await service.find_chunks(
+        embedding=search_request.embedding,
+        limit=search_request.limit,
+        offset=search_request.offset
+    )
+
+    return [
+        {
+            "file_id": chunk.file_id,
+            "chunk": chunk.chunk_text,
+            "embedding": chunk.embedding,
+            "metadata": {},
+            "created_at": chunk.created_at,
+            "updated_at": chunk.updated_at
+        }
+        for chunk in chunks
+    ]
+   
