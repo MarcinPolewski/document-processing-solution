@@ -39,10 +39,12 @@ class FileMetadataDBClient(GenericFileMetadataDBClient):
 
     async def add_file(self, file: FileMetadata) -> None:
         async with self.Session() as session:
-            session.add(file)
+            orm_obj = to_orm(file)
+            session.add(orm_obj)
             await session.commit()
 
     async def get_user_files(self, user_id: str) -> list[FileMetadata]:
         async with self.Session() as session:
-            result = await session.execute(select(FileMetadata).where(FileMetadata.user_id == user_id))
-            return result.scalars().all()
+            result = await session.execute(select(FileMetadataORM).where(FileMetadataORM.user_id == user_id))
+            files_orm = result.scalars().all()
+            return [to_domain(f) for f in files_orm]

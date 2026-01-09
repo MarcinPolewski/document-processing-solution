@@ -1,0 +1,29 @@
+from typing import List
+from domain.file_metadata import FileMetadata
+from infrastructure.file_metadata_db_client import FileMetadataDBClient
+import uuid
+from datetime import datetime
+
+
+class FileMetadataService:
+    def __init__(self, db_client: FileMetadataDBClient):
+        self._db_client = db_client
+
+    async def add_file_metadata(
+        self, user_id: str, filename: str, content_type: str | None = None, blob_url: str | None = None
+    ) -> FileMetadata:
+        new_file = FileMetadata(
+            id=uuid.uuid4(),
+            user_id=user_id,
+            filename=filename,
+            content_type=content_type,
+            blob_url=blob_url,
+            processing_status="PENDING",
+            created_at=datetime.now(),
+            updated_at=None,
+        )
+        await self._db_client.add_file(new_file)
+        return new_file
+
+    async def get_user_files(self, user_id: str) -> List[FileMetadata]:
+        return await self._db_client.get_user_files(user_id)

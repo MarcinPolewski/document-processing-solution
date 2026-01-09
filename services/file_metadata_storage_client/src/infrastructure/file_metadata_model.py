@@ -5,7 +5,7 @@ Base = declarative_base()
 
 
 class FileMetadataORM(Base):
-    __tablename__ = "files"
+    __tablename__ = 'files'
 
     id = Column(String, primary_key=True)
     user_id = Column(String, nullable=False)
