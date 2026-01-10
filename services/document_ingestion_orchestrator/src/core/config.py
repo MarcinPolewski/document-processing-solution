@@ -19,8 +19,8 @@ class VectorStorageConfig(BaseSettings):
 
     @property 
     def upload_url(self)->str:
-        return self.base_url + "upload/"
+        return self.base_url + "upload"
 
     @property 
     def get_chunks_by_embedding_url(self)->str: 
-        return self.base_url + "get-chunks-by-embedding/"
+        return self.base_url + "get-chunks-by-embedding"

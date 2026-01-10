@@ -28,15 +28,25 @@ class ChunkRepository:
     #     await self._session.refresh(chunk)
     #     return chunk
 
-    async def find_by_embedding(self, embedding: list[float], offset:int, limit: int) -> list[Chunk]:
-        embedding_str = f"[{','.join(map(str, embedding))}]"
+    # async def find_by_embedding(self, embedding: list[float], offset:int, limit: int) -> list[Chunk]:
+    #     embedding_str = f"[{','.join(map(str, embedding))}]"
         
+    #     stmt = (
+    #         select(Chunk)
+    #         .order_by(text(f"cosine_distance(embedding, '{embedding_str}'::vector)"))
+    #         .limit(limit)
+    #         .offset(offset)
+    #     )
+    #     result = await self._session.execute(stmt)
+    #     chunks = list(result.scalars().all())
+    #     return chunks
+
+    async def find_by_embedding(self, embedding: list[float], offset: int, limit: int) -> list[Chunk]:
         stmt = (
             select(Chunk)
-            .order_by(text(f"cosine_distance(embedding, '{embedding_str}'::vector)"))
+            .order_by(Chunk.embedding.cosine_distance(embedding))
             .limit(limit)
             .offset(offset)
         )
         result = await self._session.execute(stmt)
-        chunks = list(result.scalars().all())
-        return chunks
+        return list(result.scalars().all())
