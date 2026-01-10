@@ -1,18 +1,33 @@
-
-from core.api.models.find_chunks import FindChunksRequest
-from core.api.models.add_file import AddFileRequest
-from auth.token_creation.api.models import LoginRequest
-from auth.token_creation.api.models import RegisterRequest
 from httpx import AsyncClient
 import pytest
 import io
 from pathlib import Path
 
+from uuid import uuid4
+from pydantic import BaseModel
+from pydantic.networks import EmailStr
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str 
+
+class RegisterRequest(BaseModel):
+    username: str 
+    password: str
+    email: EmailStr
+
+class FindChunksRequest(BaseModel):
+    text_query: str 
+    limit: int 
+    offset: int
+
+class AddFileRequest(BaseModel):
+    file_name: str
+
 @pytest.mark.asyncio
 async def test_searching_for_chunks(base_url: str):
-    email = "tesaasdtttt@email.com"
-    password = "secuaasrepassworddddd"
-    username = "tesaastuserrrasdfasdf"
+    email = f"test_{uuid4().hex}@email.com"
+    username = f"user_{uuid4().hex}"
+    password = "securepassword"
 
     csrf_token = None
 
@@ -31,7 +46,7 @@ async def test_searching_for_chunks(base_url: str):
             password=password
         ) 
 
-        # response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
+        response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
         register_response = response.json()
 
         # ======= login =======
@@ -73,7 +88,7 @@ async def test_searching_for_chunks(base_url: str):
         }
 
         find_request = FindChunksRequest(
-            text_query="rekurencyjne budowanie drzewa",
+            text_query="Mateusz Wawrzyniak",
             limit=2,
             offset=0,
         )
@@ -82,5 +97,8 @@ async def test_searching_for_chunks(base_url: str):
 
         # ======= assertions =======
         assert response.status_code == 200
+
         response_data = response.json()
+        print("=====\n")
         print(response_data["chunks"])
+        print("\n=====")

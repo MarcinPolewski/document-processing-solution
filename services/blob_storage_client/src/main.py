@@ -1,6 +1,6 @@
 import uvicorn
 from fastapi import FastAPI
-from api import router as upload_router
+from api import upload_router
 
 app = FastAPI()
 app.include_router(upload_router)
