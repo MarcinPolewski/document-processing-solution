@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS files (
-    id VARCHAR PRIMARY KEY,
+    id UUID PRIMARY KEY,
     user_id VARCHAR NOT NULL,
     original_filename VARCHAR NOT NULL,
     content_type VARCHAR,

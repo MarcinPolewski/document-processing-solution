@@ -1,6 +1,6 @@
-from domain.generic_file_metadata_db_client import GenericFileMetadataDBClient
+from domain.generic_file_metadata_storage_client import GenericFileMetadataStorageClient
 from domain.file_metadata import FileMetadata
-from file_metadata_model import FileMetadataORM
+from infrastructure.file_metadata_model import FileMetadataORM
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.future import select
@@ -13,7 +13,7 @@ def to_orm(file: FileMetadata) -> FileMetadataORM:
     return FileMetadataORM(
         id=file.id,
         user_id=file.user_id,
-        filename=file.filename,
+        original_filename=file.original_filename,
         content_type=file.content_type,
         blob_url=file.blob_url,
         processing_status=file.processing_status,
@@ -26,7 +26,7 @@ def to_domain(file_orm: FileMetadataORM) -> FileMetadata:
     return FileMetadata(
         id=file_orm.id,
         user_id=file_orm.user_id,
-        filename=file_orm.filename,
+        original_filename=file_orm.original_filename,
         content_type=file_orm.content_type,
         blob_url=file_orm.blob_url,
         processing_status=file_orm.processing_status,
@@ -35,7 +35,7 @@ def to_domain(file_orm: FileMetadataORM) -> FileMetadata:
     )
 
 
-class FileMetadataDBClient(GenericFileMetadataDBClient):
+class FileMetadataStorageClient(GenericFileMetadataStorageClient):
     def __init__(self, db_url: str) -> None:
         self.engine = create_async_engine(db_url, echo=True)
         self.Session = sessionmaker(self.engine, class_=AsyncSession, expire_on_commit=False)
@@ -66,7 +66,7 @@ class FileMetadataDBClient(GenericFileMetadataDBClient):
                 update(FileMetadataORM)
                 .where(FileMetadataORM.id == file.id)
                 .values(
-                    filename=file.filename,
+                    original_filename=file.original_filename,
                     content_type=file.content_type,
                     blob_url=file.blob_url,
                     processing_status=file.processing_status,

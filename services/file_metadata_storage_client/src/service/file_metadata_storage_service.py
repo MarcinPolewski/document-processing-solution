@@ -1,21 +1,21 @@
 from typing import List
 from domain.file_metadata import FileMetadata
-from infrastructure.file_metadata_db_client import FileMetadataDBClient
+from infrastructure.file_metadata_storage_client import FileMetadataStorageClient
 import uuid
 from datetime import datetime
 
 
 class FileMetadataService:
-    def __init__(self, db_client: FileMetadataDBClient):
+    def __init__(self, db_client: FileMetadataStorageClient):
         self._db_client = db_client
 
     async def add_file_metadata(
-        self, user_id: str, filename: str, content_type: str | None = None, blob_url: str | None = None
+        self, user_id: str, original_filename: str, content_type: str | None = None, blob_url: str | None = None
     ) -> FileMetadata:
         new_file = FileMetadata(
             id=uuid.uuid4(),
             user_id=user_id,
-            filename=filename,
+            original_filename=original_filename,
             content_type=content_type,
             blob_url=blob_url,
             processing_status="PENDING",

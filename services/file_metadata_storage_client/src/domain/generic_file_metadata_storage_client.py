@@ -1,9 +1,9 @@
 from abc import ABC, abstractmethod
-from file_metadata import FileMetadata
+from domain.file_metadata import FileMetadata
 import uuid
 
 
-class GenericFileMetadataDBClient(ABC):
+class GenericFileMetadataStorageClient(ABC):
     @abstractmethod
     def add_file(self, file: FileMetadata) -> None:
         raise NotImplementedError
