@@ -8,6 +8,3 @@ CREATE TABLE IF NOT EXISTS files (
     created_at TIMESTAMP WITH TIME ZONE,
     updated_at TIMESTAMP WITH TIME ZONE
 );
-
-CREATE INDEX IF NOT EXISTS idx_files_id ON files(id);
-CREATE INDEX IF NOT EXISTS idx_files_user_id ON files(user_id);

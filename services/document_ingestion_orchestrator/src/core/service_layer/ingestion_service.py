@@ -48,50 +48,48 @@ class IngestionService:
 
         logger.debug(f"Chunks for file id {file_id} stored in vector storage.")
 
-    async def ingest_document(self, file_name: str, file: BytesIO) -> UUID:
-        new_file_id = uuid4()
+    async def ingest_document(self, file_id: UUID, file_name: str, file: BytesIO) -> UUID:
         try:
-            await self._file_metadata_storage_client.create_file(
-                file_id=new_file_id,
-                original_filename=file_name,
-                content_type=None,
-            )
-
-            await self._store_original_document(new_file_id, file_name, file)
-
             await self._file_metadata_storage_client.update_status(
-                file_id=new_file_id,
+                file_id=file_id,
                 status="PROCESSING",
             )
 
-            await self._store_chunks_to_vector_storage(new_file_id, file)
+            await self._store_original_document(file_id, file_name, file)
+            await self._store_chunks_to_vector_storage(file_id, file)
 
             await self._file_metadata_storage_client.update_status(
-                file_id=new_file_id,
+                file_id=file_id,
                 status="COMPLETED",
             )
 
-            logger.info(f"Ingestion completed for file {new_file_id}")
+            logger.info(f"Ingestion completed for file {file_id}")
 
         except Exception:
-            logger.exception(f"Ingestion failed for file {new_file_id}")
+            logger.exception(f"Ingestion failed for file {file_id}")
             await self._file_metadata_storage_client.update_status(
-                file_id=new_file_id,
+                file_id=file_id,
                 status="FAILED",
             )
             raise
-        return new_file_id
+
+        return file_id
 
     def start_background_ingestion(self, file_name: str, file: BytesIO) -> UUID:
         """Start ingesting document in the background without waiting for completion"""
-        # Create a new task that runs in the background
-        _ = asyncio.create_task(
-            self.ingest_document(file_name, file)
-        )
-        # We don't await the task, allowing it to run in the background
-        logger.info(f"Started background ingestion for file {file_name}")
-
-        # Since we can't get the file_id from the background task immediately,
-        # we generate one here for immediate response
         file_id = uuid4()
+
+        asyncio.create_task(
+            self._file_metadata_storage_client.create_file(
+                file_id=file_id,
+                original_filename=file_name,
+                content_type=None
+            )
+        )
+
+        _ = asyncio.create_task(
+            self.ingest_document(file_id, file_name, file)
+        )
+
+        logger.info(f"Started background ingestion for file {file_name} with id {file_id}")
         return file_id

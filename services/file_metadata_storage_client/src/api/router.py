@@ -11,6 +11,7 @@ router = APIRouter(prefix="/files", tags=["file metadata"])
 @router.post("/", status_code=status.HTTP_200_OK, response_model=FileMetadata)
 async def add_file(file: FileMetadata, service: FileMetadataService = Depends(get_file_metadata_service)):
     return await service.add_file_metadata(
+        file_id=file.id,
         user_id=file.user_id,
         original_filename=file.original_filename,
         content_type=file.content_type,

@@ -37,7 +37,7 @@ class FileMetadataStorageClientImpl(FileMetadataStorageClient):
                 },
             )
 
-    async def update_status(self, file_id: UUID, status: str, blob_url: str | None = None):
+    async def update_status(self, file_id: UUID, status: str):
         logger.info(f"patch url: {self._client.base_url}/files/status/{file_id}")
         async with httpx.AsyncClient() as client:
             await client.patch(

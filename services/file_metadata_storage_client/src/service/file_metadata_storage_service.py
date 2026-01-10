@@ -10,10 +10,15 @@ class FileMetadataService:
         self._db_client = db_client
 
     async def add_file_metadata(
-        self, user_id: str, original_filename: str, content_type: str | None = None, blob_url: str | None = None
+        self,
+        file_id: uuid,
+        user_id: str,
+        original_filename: str,
+        content_type: str | None = None,
+        blob_url: str | None = None
     ) -> FileMetadata:
         new_file = FileMetadata(
-            id=uuid.uuid4(),
+            id=file_id,
             user_id=user_id,
             original_filename=original_filename,
             content_type=content_type,
