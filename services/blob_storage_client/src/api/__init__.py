@@ -1,1 +1,1 @@
-from .upload_file import router
+from .upload_file import router as upload_router
