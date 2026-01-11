@@ -136,6 +136,8 @@ services:
     secrets:
       - chat_interface_config
       - open_ai_config
+      - chainlit_auth_config
+      - api_gateway_service_connection_config
     depends_on:
       - api_gateway
     restart: unless-stopped
@@ -185,3 +187,5 @@ secrets:
     file: ./.secrets/.env.chat_interface_app
   api_gateway_service_connection_config: 
     file: ./.secrets/.env.api_gateway_service_connection_config  
+  chainlit_auth_config:
+    file: ./.secrets/.env.chainlit_auth_config

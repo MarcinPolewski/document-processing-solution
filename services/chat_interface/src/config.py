@@ -2,6 +2,10 @@ from pydantic_settings import BaseSettings
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+class ChainlitAuthConfig(BaseSettings):
+    secret: str = Field(default="supersecret")
+
+    model_config = SettingsConfigDict(env_file="/run/secrets/chainlit_auth_config", env_prefix="CHAINLIT_AUTH_")
 
 class OpenAiConfig(BaseSettings):
     api_key: str 
@@ -22,23 +26,22 @@ class AppConfig(BaseSettings):
 
 
 class ApiGatewayServiceConfig(BaseSettings):
-    base_url: str = Field(default="http://api-gateway-service:8000")
+    base_url: str = Field(default="http://api-gateway-service")
     port: int = Field(default=8000)
 
-    model_config = SettingsConfigDict(env_file=".env.api_gateway_service", env_prefix="API_GATEWAY_SERVICE_")
+    model_config = SettingsConfigDict(env_file="/run/secrets/api_gateway_service_connection_config", env_prefix="API_GATEWAY_SERVICE_")
 
     @property 
     def login_url(self) -> str:
-        return f"{self.base_url}/auth/login"
+        return f"{self.base_url}:{self.port}/auth/login"
 
     @property
     def register_url(self) -> str:
-        return f"{self.base_url}/auth/register"
-
+        return f"{self.base_url}:{self.port}/auth/register"
     @property
     def csrf_token_url(self) -> str:
-        return f"{self.base_url}/auth/csrf-token"
+        return f"{self.base_url}:{self.port}/auth/csrf-token"
 
     @property 
     def find_chunks_url(self) -> str:
-        return f"{self.base_url}/documents/find_chunks"
+        return f"{self.base_url}:{self.port}/documents/find_chunks"

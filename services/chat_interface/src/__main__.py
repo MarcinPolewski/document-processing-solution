@@ -1,4 +1,8 @@
 from __future__ import annotations  
+from dotenv import load_dotenv
+_ = load_dotenv("/run/secrets/chainlit_auth_config")
+
+
 from typing import TYPE_CHECKING
 
 from fastapi import FastAPI
