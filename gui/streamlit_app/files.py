@@ -46,7 +46,6 @@ def app(go_to):
         st.session_state.session = requests.Session()
 
     user_id = get_user_id_from_token()
-    st.write(user_id)
     if not user_id:
         return
 

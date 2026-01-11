@@ -94,8 +94,8 @@ def app(go_to):
                 go_to("main")
                 st.rerun()
 
-            except Exception as e:
-                st.error(str(e))
+            except Exception:
+                st.error("Login failed")
 
             finally:
                 st.session_state.is_logging_in = False

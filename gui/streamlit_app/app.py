@@ -9,6 +9,7 @@ import register
 
 if "page" not in st.session_state:
     st.session_state.page = "home"
+    st.rerun()
 
 
 def go_to(page_name):

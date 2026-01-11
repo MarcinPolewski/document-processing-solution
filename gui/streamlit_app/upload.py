@@ -121,7 +121,6 @@ def app(go_to):
                         st.session_state.token,
                         st.session_state.cookies
                     )
-                    st.success(f"File '{st.session_state.uploaded_file.name}' added successfully!")
                     st.session_state.uploaded_file = None
                 except Exception:
                     st.session_state.file_uploaded = False

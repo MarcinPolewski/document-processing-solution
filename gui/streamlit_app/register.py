@@ -72,12 +72,9 @@ def app(go_to):
         email = st.text_input("Email")
         password = st.text_input("Password", type="password")
 
-        submitted = st.form_submit_button(
-            "Sign up",
-            disabled=st.session_state.is_registering
-        )
+        submitted = st.form_submit_button("Sign up")
 
-    if submitted:
+    if submitted and not st.session_state.is_registering:
         st.session_state.is_registering = True
 
         with st.spinner("Creating account..."):
@@ -92,11 +89,10 @@ def app(go_to):
                 st.session_state.token = data["token"]
                 st.session_state.is_authenticated = True
 
-                go_to("main")
-                st.rerun()
+                go_to("home")
 
-            except Exception as e:
-                st.error(str(e))
+            except Exception:
+                st.error("Registration failed")
 
             finally:
                 st.session_state.is_registering = False
