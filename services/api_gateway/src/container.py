@@ -1,3 +1,6 @@
+from core.config import DocumentDigestionServiceConfig
+from core.infrastructure.file_digestion_client.httpx_file_digestion_client import HttpxFileDigestionClient
+from core.infrastructure.file_digestion_client.file_digestion_client import FileDigestionClient
 from auth.token_creation.config import AuthDatabaseConfig
 from auth.token_creation.infrastructure.repositories.user_repository import UserRepositoryFactory
 from contextlib import asynccontextmanager
@@ -54,6 +57,7 @@ class Container(containers.DeclarativeContainer):
     document_ingestion_service_config = providers.Singleton(DocumentIngestionServiceConfig)
     file_metadata_service_config = providers.Singleton(FileMetadataServiceConfig)
 
+    document_digestion_service_config = providers.Singleton(DocumentDigestionServiceConfig)
     app_config = providers.Singleton(AppConfig)
     jwt_validation_service = providers.Singleton(
         JwtValidationService,
@@ -73,10 +77,18 @@ class Container(containers.DeclarativeContainer):
         authorization_context=authorization_context
     )
 
+    file_digestion_client = providers.Singleton(
+        HttpxFileDigestionClient,
+        document_digestion_service_config=document_digestion_service_config,
+        authorization_context=authorization_context
+    )
+
     file_service = providers.Singleton(
         FileService,
         file_ingestion_client=file_ingestion_client,
-        file_metadata_client=file_metadata_client)
+        file_digestion_client=file_digestion_client,
+        file_metadata_client=file_metadata_client
+    )
 
     jwt_creation_service = providers.Singleton(
         JwtCreationService,

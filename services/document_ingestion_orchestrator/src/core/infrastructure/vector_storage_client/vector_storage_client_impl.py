@@ -26,7 +26,7 @@ class VectorStorageClientImpl(VectorStorageClient):
     async def store_vector(self, file_id: UUID, chunk: str, embedding: list[float]) -> None:
         async with httpx.AsyncClient(timeout=self._vector_storage_config.timeout) as client:
             headers = self._prepare_request_heaaders()
-            url = self._vector_storage_config.api_url
+            url = self._vector_storage_config.upload_url
             payload = {
                 "file_id": str(file_id),
                 "chunk": chunk,

@@ -11,6 +11,7 @@ services:
       - jwt_validation
       - document_ingestion_connection_config
       - file_metadata_connection_config
+      - document_digestion_connection_config
     depends_on:
       auth_db:
         condition: service_healthy
@@ -27,6 +28,16 @@ services:
       - blob_storage_connection_config
       - doc_ingestion_app_config
       - file_metadata_storage_config
+      
+  document_digestion_orchestrator: 
+    build: ./services/document_digestion_orchestrator
+    ports:
+      - "8082:8080"
+    secrets:
+      - jwt_validation
+      - vector_storage
+      - blob_storage_connection_config
+      - doc_ingestion_app_config
   auth_db:
     build: ./services/auth_db
     restart: unless-stopped
@@ -205,3 +216,5 @@ secrets:
     file: ./.secrets/.env.file_metadata_db_env
   file_metadata_connection_config:
     file: ./.secrets/.env.file_metadata_connection_config
+  document_digestion_connection_config:
+    file: ./.secrets/.env.document_digestion_connection_config

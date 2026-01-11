@@ -5,3 +5,10 @@ class IngestionError(Exception):
 class IngestionServiceUnavailableError(IngestionError):
     """Raised when the ingestion service is unavailable."""
     pass
+
+
+class DigestionError(Exception):
+    pass
+
+class IDigestionServiceUnavailableError(DigestionError):
+    pass

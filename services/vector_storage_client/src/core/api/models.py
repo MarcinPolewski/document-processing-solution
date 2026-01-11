@@ -12,3 +12,7 @@ class AddChunkRequest(BaseModel):
 
 
 
+class SearchChunksRequest(BaseModel):
+    embedding: list[float]
+    limit: int
+    offset: int 

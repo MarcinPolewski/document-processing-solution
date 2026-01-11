@@ -1,4 +1,7 @@
 from __future__ import annotations
+from fastapi import status
+from core.api.models.find_chunks import FindChunksResponse
+from core.api.models.find_chunks import FindChunksRequest
 from fastapi.exceptions import HTTPException
 from typing import Annotated
 from fastapi import APIRouter, Depends, UploadFile
@@ -39,7 +42,7 @@ async def add_file(
         return AddFileResponse(file_id=file_id)
     except Exception as e:
         logger.error("Error while adding file: %s", e)
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
 
 
 @router.get("/{user_id}")
@@ -49,3 +52,21 @@ async def get_user_files(
     file_service: FileService = Depends(Provide[Container.file_service]),
 ):
     return await file_service.get_user_files(user_id)
+
+
+@router.post("/find-chunks/")
+@inject
+async def find_chunks_by_text(
+    find_request: FindChunksRequest,
+    file_service: FileService = Depends(Provide[Container.file_service]),
+) -> FindChunksResponse:
+    try:
+        chunks: list[str] = await file_service.find_chunks_by_text(**find_request.model_dump())
+        return FindChunksResponse(
+            chunks=chunks,
+            limit=find_request.limit,
+            offset=find_request.offset
+        )
+    except Exception as e:
+        logger.error("Error while seeking chunks: %s", e)
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR)

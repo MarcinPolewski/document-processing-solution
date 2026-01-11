@@ -1,16 +1,41 @@
-
-from auth.token_creation.api.models import LoginRequest
-from auth.token_creation.api.models import RegisterRequest
+# from core.api.models.add_file import AddFileRequest
+# from auth.token_creation.api.models import LoginRequest
+# from auth.token_creation.api.models import RegisterRequest
 from httpx import AsyncClient
 import pytest
 from pathlib import Path
+from uuid import uuid4
+
+from pydantic import BaseModel
+from pydantic.networks import EmailStr
+
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class RegisterRequest(BaseModel):
+    username: str
+    password: str
+    email: EmailStr
+
+
+class FindChunksRequest(BaseModel):
+    text_query: str
+    limit: int
+    offset: int
+
+
+class AddFileRequest(BaseModel):
+    file_name: str
 
 
 @pytest.mark.asyncio
-async def test_sending_document_for_processing(base_url: str, unique_user: dict[str: str]):
-    email = unique_user["email"]
-    password = unique_user["password"]
-    username = unique_user["username"]
+async def test_sending_document_for_processing(base_url: str):
+    email = f"test_{uuid4().hex}@email.com"
+    username = f"user_{uuid4().hex}"
+    password = "securepassword"
 
     csrf_token = None
 
