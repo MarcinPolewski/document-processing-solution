@@ -50,11 +50,6 @@ class IngestionService:
 
     async def ingest_document(self, file_id: UUID, file_name: str, file: BytesIO) -> UUID:
         try:
-            await self._file_metadata_storage_client.update_status(
-                file_id=file_id,
-                status="PROCESSING",
-            )
-
             await self._store_original_document(file_id, file_name, file)
             await self._store_chunks_to_vector_storage(file_id, file)
 
@@ -75,7 +70,7 @@ class IngestionService:
 
         return file_id
 
-    def start_background_ingestion(self, file_name: str, file: BytesIO) -> UUID:
+    def start_background_ingestion(self, file_name: str, file: BytesIO, content_type: str) -> UUID:
         """Start ingesting document in the background without waiting for completion"""
         file_id = uuid4()
 
@@ -83,7 +78,7 @@ class IngestionService:
             self._file_metadata_storage_client.create_file(
                 file_id=file_id,
                 original_filename=file_name,
-                content_type=None
+                content_type=content_type
             )
         )
 

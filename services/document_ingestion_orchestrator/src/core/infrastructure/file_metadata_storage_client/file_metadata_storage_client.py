@@ -18,6 +18,5 @@ class FileMetadataStorageClient(ABC):
         self,
         file_id: UUID,
         status: str,
-        blob_url: str | None = None,
     ) -> None:
         pass

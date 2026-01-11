@@ -5,7 +5,6 @@ from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.future import select
 from sqlalchemy import update
-import datetime
 import uuid
 
 
@@ -15,10 +14,8 @@ def to_orm(file: FileMetadata) -> FileMetadataORM:
         user_id=file.user_id,
         original_filename=file.original_filename,
         content_type=file.content_type,
-        blob_url=file.blob_url,
         processing_status=file.processing_status,
         created_at=file.created_at,
-        updated_at=file.updated_at,
     )
 
 
@@ -28,10 +25,8 @@ def to_domain(file_orm: FileMetadataORM) -> FileMetadata:
         user_id=file_orm.user_id,
         original_filename=file_orm.original_filename,
         content_type=file_orm.content_type,
-        blob_url=file_orm.blob_url,
         processing_status=file_orm.processing_status,
         created_at=file_orm.created_at,
-        updated_at=file_orm.updated_at,
     )
 
 
@@ -68,9 +63,7 @@ class FileMetadataStorageClient(GenericFileMetadataStorageClient):
                 .values(
                     original_filename=file.original_filename,
                     content_type=file.content_type,
-                    blob_url=file.blob_url,
                     processing_status=file.processing_status,
-                    updated_at=file.updated_at or datetime.now()
                 )
             )
             await session.commit()

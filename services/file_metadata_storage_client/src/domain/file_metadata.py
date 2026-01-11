@@ -10,7 +10,5 @@ class FileMetadata:
     user_id: str
     original_filename: str
     content_type: Optional[str] = None
-    blob_url: Optional[str] = None
     processing_status: str = "PENDING"
     created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None

@@ -30,10 +30,8 @@ class FileMetadataStorageClientImpl(FileMetadataStorageClient):
                     "user_id": self._auth.get_authorized_user().user_id,
                     "original_filename": original_filename,
                     "content_type": content_type,
-                    "blob_url": None,
                     "processing_status": "PENDING",
                     "created_at": None,
-                    "updated_at": None,
                 },
             )
 
