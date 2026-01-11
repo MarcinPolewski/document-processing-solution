@@ -57,19 +57,46 @@ def app(go_to):
     if "session" not in st.session_state:
         st.session_state.session = requests.Session()
 
+    if "is_registering" not in st.session_state:
+        st.session_state.is_registering = False
+
     st.title("Sign up")
 
-    st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
+    st.markdown(
+        '<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">',
+        unsafe_allow_html=True
+    )
 
-    username = st.text_input("Username")
-    email = st.text_input("Email")
-    password = st.text_input("Password", type="password")
+    with st.form("register_form"):
+        username = st.text_input("Username")
+        email = st.text_input("Email")
+        password = st.text_input("Password", type="password")
 
-    if st.button("Sign up"):
-        try:
-            data = register(st.session_state.session, username, email, password)
-            st.session_state.token = data["token"]
-            st.session_state.is_authenticated = True
-            go_to("main")
-        except Exception as e:
-            st.error(str(e))
+        submitted = st.form_submit_button(
+            "Sign up",
+            disabled=st.session_state.is_registering
+        )
+
+    if submitted:
+        st.session_state.is_registering = True
+
+        with st.spinner("Creating account..."):
+            try:
+                data = register(
+                    st.session_state.session,
+                    username,
+                    email,
+                    password
+                )
+
+                st.session_state.token = data["token"]
+                st.session_state.is_authenticated = True
+
+                go_to("main")
+                st.rerun()
+
+            except Exception as e:
+                st.error(str(e))
+
+            finally:
+                st.session_state.is_registering = False

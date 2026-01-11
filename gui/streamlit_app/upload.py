@@ -1,5 +1,4 @@
 import streamlit as st
-import time
 from api.files_api import upload_file
 
 
@@ -87,9 +86,6 @@ def app(go_to):
         unsafe_allow_html=True
     )
 
-    if "uploaded_file" not in st.session_state:
-        st.session_state.uploaded_file = None
-
     col_title, col_close = st.columns([10, 2])
     with col_title:
         st.title("Upload your files")
@@ -99,26 +95,34 @@ def app(go_to):
 
     st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
 
+    if "uploaded_file" not in st.session_state:
+        st.session_state.uploaded_file = None
+    if "file_uploaded" not in st.session_state:
+        st.session_state.file_uploaded = False
+    if "last_uploaded_file_name" not in st.session_state:
+        st.session_state.last_uploaded_file_name = None
+
     uploaded_file = st.file_uploader("Upload file")
 
     if uploaded_file:
-        st.session_state.uploaded_file = uploaded_file
+        if uploaded_file.name != st.session_state.last_uploaded_file_name:
+            st.session_state.last_uploaded_file_name = uploaded_file.name
+            st.session_state.file_uploaded = False
 
-        st.markdown(
-            '<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
+        if not st.session_state.file_uploaded:
+            st.session_state.uploaded_file = uploaded_file
 
-        add_file_placeholder = st.empty()
-        if add_file_placeholder.button("Add file"):
-            try:
-                upload_file(
-                    st.session_state.uploaded_file,
-                    st.session_state.token,
-                    st.session_state.cookies
-                )
-                success_placeholder = st.empty()
-                success_placeholder.success(f"File '{st.session_state.uploaded_file.name}' added successfully!")
-                time.sleep(2)
-                success_placeholder.empty()
-                st.session_state.uploaded_file = None
-            except Exception as e:
-                st.error(str(e))
+            add_file_placeholder = st.empty()
+            if add_file_placeholder.button("Add file"):
+                st.session_state.file_uploaded = True
+                try:
+                    upload_file(
+                        st.session_state.uploaded_file,
+                        st.session_state.token,
+                        st.session_state.cookies
+                    )
+                    st.success(f"File '{st.session_state.uploaded_file.name}' added successfully!")
+                    st.session_state.uploaded_file = None
+                except Exception:
+                    st.session_state.file_uploaded = False
+                    st.error("Failed to uplad the file")

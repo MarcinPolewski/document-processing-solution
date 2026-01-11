@@ -57,19 +57,45 @@ def app(go_to):
     if "session" not in st.session_state:
         st.session_state.session = requests.Session()
 
+    if "is_logging_in" not in st.session_state:
+        st.session_state.is_logging_in = False
+
     st.title("Login")
 
-    st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
+    st.markdown(
+        '<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">',
+        unsafe_allow_html=True
+    )
 
-    email = st.text_input("Email")
-    password = st.text_input("Password", type="password")
+    with st.form("login_form"):
+        email = st.text_input("Email")
+        password = st.text_input("Password", type="password")
 
-    if st.button("Log in"):
-        try:
-            data = login(st.session_state.session, email, password)
-            st.session_state.token = data["token"]
-            st.session_state.cookies = data["cookies"]
-            st.session_state.is_authenticated = True
-            go_to("main")
-        except Exception as e:
-            st.error(str(e))
+        submitted = st.form_submit_button(
+            "Log in",
+            disabled=st.session_state.is_logging_in
+        )
+
+    if submitted:
+        st.session_state.is_logging_in = True
+
+        with st.spinner("Logging in..."):
+            try:
+                data = login(
+                    st.session_state.session,
+                    email,
+                    password
+                )
+
+                st.session_state.token = data["token"]
+                st.session_state.cookies = data.get("cookies")
+                st.session_state.is_authenticated = True
+
+                go_to("main")
+                st.rerun()
+
+            except Exception as e:
+                st.error(str(e))
+
+            finally:
+                st.session_state.is_logging_in = False
