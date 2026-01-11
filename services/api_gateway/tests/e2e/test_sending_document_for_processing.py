@@ -1,17 +1,16 @@
 
-from core.api.models.add_file import AddFileRequest
 from auth.token_creation.api.models import LoginRequest
 from auth.token_creation.api.models import RegisterRequest
 from httpx import AsyncClient
 import pytest
-import io
 from pathlib import Path
 
+
 @pytest.mark.asyncio
-async def test_sending_document_for_processing(base_url: str):
-    email = "tesaasdtttt@email.com"
-    password = "secuaasrepassworddddd"
-    username = "tesaastuserrrasdfasdf"
+async def test_sending_document_for_processing(base_url: str, unique_user: dict[str: str]):
+    email = unique_user["email"]
+    password = unique_user["password"]
+    username = unique_user["username"]
 
     csrf_token = None
 
@@ -28,26 +27,25 @@ async def test_sending_document_for_processing(base_url: str):
             username=username,
             email=email,
             password=password
-        ) 
+        )
 
         response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
-        register_response = response.json()
 
         # ======= login =======
         login_request = LoginRequest(
             email=email,
             password=password
-        ) 
+        )
 
         response = await ac.post("/auth/login", json=login_request.dict(), headers=headers)
         login_response = response.json()
         auth_token = login_response["token"]
 
         # ======= file upload =======
-        
+
         # Read the test PDF file from the same directory
         test_file_path = Path(__file__).parent / "test_upload_file.pdf"
-        
+
         with open(test_file_path, "rb") as test_file:
             test_file_content = test_file.read()
 
@@ -61,14 +59,11 @@ async def test_sending_document_for_processing(base_url: str):
         files = {
             'file': ('test_upload_file.pdf', test_file_content, 'application/pdf')
         }
-        
-  
 
         response = await ac.post("/files/", files=files, headers=file_upload_headers)
-        
+
         # ======= assertions =======
         assert response.status_code == 200
         response_data = response.json()
         assert "file_id" in response_data
         assert response_data["file_id"] is not None
-
