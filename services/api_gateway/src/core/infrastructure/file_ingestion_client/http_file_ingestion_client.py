@@ -10,9 +10,9 @@ from logging import getLogger
 
 if TYPE_CHECKING:
     from core.config import DocumentIngestionServiceConfig
-    from auth.token_validation.authorization_context import AuthorizationContext
 
 logger = getLogger(__name__)
+
 
 class HttpFileIngestionClient(FileIngestionClient):
     def __init__(self, document_ingestion_service_config: DocumentIngestionServiceConfig, authorization_context: AuthorizationContext):
@@ -20,13 +20,13 @@ class HttpFileIngestionClient(FileIngestionClient):
         self._authorization_context = authorization_context
         self._transport = httpx.AsyncHTTPTransport(retries=3)
 
-    def _prepare_request_heaaders(self) -> dict[str, str]:
+    def _prepare_request_headers(self) -> dict[str, str]:
         authorized_user = self._authorization_context.get_authorized_user()
         return {"Authorization": f"Bearer {authorized_user.raw_token}"}
 
     async def ingest_file(self, file, file_name) -> str:
         url = self._config.service_url
-        headers = self._prepare_request_heaaders()
+        headers = self._prepare_request_headers()
         files = {'file': (file_name, file)}
         try:
             async with httpx.AsyncClient(transport=self._transport) as client:

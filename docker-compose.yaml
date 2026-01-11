@@ -10,6 +10,7 @@ services:
       - jwt_creation
       - jwt_validation
       - document_ingestion_connection_config
+      - file_metadata_connection_config
     depends_on:
       auth_db:
         condition: service_healthy
@@ -202,3 +203,5 @@ secrets:
     file: ./.secrets/.env.file_metadata_storage
   file_metadata_env:
     file: ./.secrets/.env.file_metadata_db_env
+  file_metadata_connection_config:
+    file: ./.secrets/.env.file_metadata_connection_config

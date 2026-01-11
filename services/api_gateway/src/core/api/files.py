@@ -31,10 +31,10 @@ async def add_file(
 
         # Generate file_id immediately
         file_id = str(uuid.uuid4())
-        
+
         # Start processing in background
         asyncio.create_task(file_service.process_file_in_background(file_content, file_name, file_id))
-        
+
         # Return response immediately
         return AddFileResponse(file_id=file_id)
     except Exception as e:
@@ -42,4 +42,10 @@ async def add_file(
         raise HTTPException(status_code=500, detail=str(e))
 
 
-
+@router.get("/{user_id}")
+@inject
+async def get_user_files(
+    user_id: str,
+    file_service: FileService = Depends(Provide[Container.file_service]),
+):
+    return await file_service.get_user_files(user_id)

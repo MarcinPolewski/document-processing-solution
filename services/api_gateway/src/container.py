@@ -15,6 +15,8 @@ from auth.token_validation.config import JwtConfig
 from auth.token_creation.config import JwtCreationConfig
 from app_config import AppConfig
 from argon2 import PasswordHasher
+from core.infrastructure.file_metadata_client.http_file_metadata_client import HttpFileMetadataClient
+from core.config import FileMetadataServiceConfig
 
 from dependency_injector import containers, providers
 
@@ -28,6 +30,7 @@ async def manage_auth_db_engine(config: AuthDatabaseConfig):
     engine = create_async_engine(config.database_url, echo=True, future=True)
     yield engine
     await engine.dispose()
+
 
 @asynccontextmanager
 async def manage_session_factory(db_engine: AsyncEngine):
@@ -49,8 +52,11 @@ class Container(containers.DeclarativeContainer):
         AuthDatabaseConfig
     )
     document_ingestion_service_config = providers.Singleton(DocumentIngestionServiceConfig)
+    file_metadata_service_config = providers.Singleton(FileMetadataServiceConfig)
+
     app_config = providers.Singleton(AppConfig)
-    jwt_validation_service = providers.Singleton(JwtValidationService,
+    jwt_validation_service = providers.Singleton(
+        JwtValidationService,
         jwt_config=token_validation_config
     )
     authorization_context = providers.Singleton(AuthorizationContext)
@@ -61,17 +67,24 @@ class Container(containers.DeclarativeContainer):
         authorization_context=authorization_context
     )
 
-    file_service = providers.Singleton(FileService,
-        file_ingestion_client=file_ingestion_client
+    file_metadata_client = providers.Singleton(
+        HttpFileMetadataClient,
+        file_metadata_service_config=file_metadata_service_config,
+        authorization_context=authorization_context
     )
 
-    jwt_creation_service = providers.Singleton(JwtCreationService,
-        jwt_config=token_creation_config)
+    file_service = providers.Singleton(
+        FileService,
+        file_ingestion_client=file_ingestion_client,
+        file_metadata_client=file_metadata_client)
 
+    jwt_creation_service = providers.Singleton(
+        JwtCreationService,
+        jwt_config=token_creation_config)
 
     db_engine = providers.Resource(
         manage_auth_db_engine,
-        config = auth_database_config
+        config=auth_database_config
     )
     session_factory = providers.Resource(manage_session_factory, db_engine=db_engine)
     user_repository_factory = providers.Factory(UserRepositoryFactory)
@@ -92,6 +105,7 @@ class Container(containers.DeclarativeContainer):
         jwt_service=jwt_creation_service,
         password_hasher=password_hasher,
     )
+
 
 def inject_dependencies():
     container = Container()
