@@ -6,9 +6,9 @@ import pytest
 
 @pytest.mark.asyncio
 async def test_auth_flow(base_url: str):
-    email = "testttt@email.com"
-    password = "securepassworddddd"
-    username = "testuserrrasdfasdf"
+    email = "tester@email.com"
+    password = "tester"
+    username = "tester"
 
     csrf_token = None
 
