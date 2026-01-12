@@ -27,6 +27,6 @@ class BlobStorageClientImpl(BlobStorageClient):
             url = self._blob_storage_config.upload_url
             files = {"file": (file_name, file, "application/octet-stream"),
                      "filename": (None, file_name)}
-            response = await client.post(url, files=files, headers=headers)
+            _ = await client.post(url, files=files, headers=headers)
             # response.raise_for_status()
         

@@ -1,5 +1,5 @@
 from fastapi import APIRouter, status, HTTPException, File, Form, UploadFile
-from domain import UploadRequest, UploadResponse
+from domain import UploadResponse
 from service import blob_storage_service
 
 router = APIRouter(prefix="/uploadFile", tags=["upload"])

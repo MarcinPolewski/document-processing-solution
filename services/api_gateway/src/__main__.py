@@ -17,7 +17,6 @@ import uvicorn
 from app_config import AppConfig
 from fastapi import status
 import logging 
-from fastapi.middleware.cors import CORSMiddleware
 
 if TYPE_CHECKING:
     from fastapi import Request
