@@ -1,5 +1,6 @@
 import streamlit as st
 import requests
+from api.find_chunks_api import find_chunks
 
 
 def app(go_to):
@@ -41,6 +42,16 @@ def app(go_to):
             color: black !important;
         }
 
+        div[data-testid="stNumberInput"] input {
+            color: black !important;
+            caret-color: black !important;
+        }
+
+        div[data-testid="stNumberInput"] input::placeholder {
+            color: black !important;
+            font-style: italic;
+        }
+
         </style>
         """,
         unsafe_allow_html=True
@@ -69,8 +80,52 @@ def app(go_to):
             go_to("home")
         st.markdown('</div>', unsafe_allow_html=True)
 
-    st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">', unsafe_allow_html=True)
+    st.markdown('<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">',
+                unsafe_allow_html=True)
 
-    query = st.text_input("Search a phrase", key="Search...")
-    if query:
-        st.write(f"Search for: {query}")
+    if "searching" not in st.session_state:
+        st.session_state.searching = False
+
+    if "search_results" not in st.session_state:
+        st.session_state.search_results = []
+
+    with st.form("search_form"):
+        query = st.text_input("Search a phrase")
+        limit = st.number_input("Limit", min_value=1, max_value=100, value=10)
+        submitted = st.form_submit_button(
+            "Search",
+            disabled=st.session_state.searching
+        )
+
+    if submitted:
+        st.session_state.searching = True
+        st.session_state.search_results = []
+
+        with st.spinner("Searching..."):
+            try:
+                result = find_chunks(
+                    text_query=query,
+                    token=st.session_state.token,
+                    cookies=st.session_state.cookies,
+                    limit=limit,
+                    offset=0
+                )
+
+                st.session_state.search_results = result.get("chunks", [])
+
+            except Exception:
+                st.error("Search failed")
+
+            finally:
+                st.session_state.searching = False
+
+        st.rerun()
+
+    if st.session_state.search_results:
+        st.subheader("Results")
+
+        for idx, chunk in enumerate(st.session_state.search_results, start=1):
+            st.markdown(f"**{idx}.** {chunk}")
+
+    elif submitted:
+        st.info("No results found.")

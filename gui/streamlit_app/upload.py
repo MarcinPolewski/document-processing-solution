@@ -1,5 +1,5 @@
 import streamlit as st
-from api.files_api import upload_file
+from api.add_file_api import upload_file
 
 
 def app(go_to):
