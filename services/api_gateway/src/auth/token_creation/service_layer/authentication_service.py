@@ -10,7 +10,6 @@ if TYPE_CHECKING:
     from argon2 import PasswordHasher
     from auth.token_creation.infrastructure.uow.sql_alchemy_uow import SqlAlchemyUnitOfWork
     from auth.token_creation.infrastructure.uow.sql_alchemy_uow import SqlAlchemyUnitOfWorkFactory
-    from auth.token_creation.infrastructure.repositories.user_repository import UserRepository
     from auth.token_creation.service_layer.jwt_token_service import JwtCreationService
 
 class AuthenticationService:

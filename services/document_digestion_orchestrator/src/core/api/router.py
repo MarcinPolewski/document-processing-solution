@@ -1,11 +1,8 @@
 from __future__ import annotations
 from core.domain.chunk import Chunk
-from docling_core.types.io import BytesIO
-from fastapi.datastructures import UploadFile
 from typing import TYPE_CHECKING
 
-from fastapi.exceptions import HTTPException
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends
 from dependency_injector.wiring import inject, Provide
 from container import Container
 from core.api.models import FindChunksRequest, FindChunksResponse

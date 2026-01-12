@@ -4,9 +4,8 @@ from core.domain.chunk import Chunk
 from typing import Final
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import Column, DateTime, Integer, MetaData, String, Table, Text, func, text
+from sqlalchemy import Column, DateTime, Integer, MetaData, String, Table, Text, func
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.ext.asyncio import AsyncEngine
 from sqlalchemy.orm import registry
 
 EMBEDDING_DIM: Final[int] = 384
