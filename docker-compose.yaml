@@ -127,6 +127,21 @@ services:
       - vect_db
     restart: unless-stopped
 
+  chat_interface: 
+    build:
+      context: ./services/chat_interface
+    container_name: chat_interface
+    ports:
+      - "3000:3000"
+    secrets:
+      - chat_interface_config
+      - open_ai_config
+      - chainlit_auth_config
+      - api_gateway_service_connection_config
+    depends_on:
+      - api_gateway
+    restart: unless-stopped
+
 volumes:
   azurite_data:
   db_data:
@@ -166,3 +181,11 @@ secrets:
     file: ./.secrets/.env.vector_database_env
   document_digestion_connection_config:
     file: ./.secrets/.env.document_digestion_connection_config
+  open_ai_config:
+    file: ./.secrets/.env.open_ai_config
+  chat_interface_config:
+    file: ./.secrets/.env.chat_interface_app
+  api_gateway_service_connection_config: 
+    file: ./.secrets/.env.api_gateway_service_connection_config  
+  chainlit_auth_config:
+    file: ./.secrets/.env.chainlit_auth_config
