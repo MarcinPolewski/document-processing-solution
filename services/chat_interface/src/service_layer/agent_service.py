@@ -7,9 +7,14 @@ from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 from langchain_core.tools import tool
 from typing import Dict, Any, List, AsyncGenerator
 from config import OpenAiConfig
+from logging import getLogger
 
 if TYPE_CHECKING:
     from infrastructure.api_gateway_client.api_gateway_client import APIGatewayClient
+
+logger = getLogger(__name__)
+
+
 class AgentService:
     def __init__(self, openai_config: OpenAiConfig, api_gateway_client: APIGatewayClient):
         self._openai_config = openai_config
@@ -35,11 +40,21 @@ class AgentService:
             Returns:
                 List of relevant document chunks
             """
-            return await self._api_gateway_client.find_chunks(query, top_k)
+            token = self._get_token()
+
+            return await self._api_gateway_client.find_chunks(token, query, top_k)
 
         tools = [find_document_chunks]
         
         return create_react_agent(model=model, tools=tools)
+
+    def _get_token(self) -> str:
+        import chainlit as cl
+        user = cl.user_session.get("user")
+        if user and "token" in user.metadata:
+            logger.info("Retrieved authentication token from user session.: %s", user.metadata["token"])
+            return user.metadata["token"]
+        raise ValueError("No authentication token found in user session.")
 
     async def ainvoke(self, messages: List[BaseMessage]) -> Dict[str, Any]:
         """Invoke the agent asynchronously and return the response."""

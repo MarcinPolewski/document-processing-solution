@@ -12,6 +12,6 @@ class APIGatewayClient(ABC):
 
 
     @abstractmethod
-    async def find_chunks(self, related_text: str, top_k: int = 5) -> list:
+    async def find_chunks(self, token: str,related_text: str, top_k: int = 5) -> list:
         """Find relevant text chunks based on the related text."""
         ...

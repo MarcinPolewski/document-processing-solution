@@ -58,14 +58,18 @@ class HttpxAPIGatewayClient(APIGatewayClient):
             return response_data["token"]
 
 
-    async def find_chunks(self, token, related_text: str, top_k: int = 5) -> list:
+    async def find_chunks(self, token:str, related_text: str, top_k: int = 5) -> list:
         """Find relevant text chunks based on the related text."""
-        async with httpx.AsyncClient(transport=self._transport) as client:
-            headers = {"Authorization": f"Bearer {token}"}
+        async with httpx.AsyncClient(transport=self._transport, cookies={}) as client:
+            csrf_response = await client.get(self._config.csrf_token_url)
+            csrf_response.raise_for_status()
+            csrf_token = csrf_response.cookies.get("csrf_token", "")
+
+            headers = {"Authorization": f"Bearer {token}", "X-CSRF-Token": csrf_token}
 
             find_chunks_response = await client.post(
                 self._config.find_chunks_url,
-                json={"related_text": related_text, "top_k": top_k},
+                json={"text_query": related_text, "limit": top_k, "offset": 0},
                 headers=headers,
             )
             find_chunks_response.raise_for_status()

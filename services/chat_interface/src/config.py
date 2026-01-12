@@ -44,4 +44,4 @@ class ApiGatewayServiceConfig(BaseSettings):
 
     @property 
     def find_chunks_url(self) -> str:
-        return f"{self.base_url}:{self.port}/documents/find_chunks"
+        return f"{self.base_url}:{self.port}/files/find-chunks/"
