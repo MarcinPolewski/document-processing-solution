@@ -1,4 +1,3 @@
-from pydantic.types import SecretStr
 from pydantic.fields import Field
 from pydantic_settings.main import SettingsConfigDict
 from pydantic_settings import BaseSettings

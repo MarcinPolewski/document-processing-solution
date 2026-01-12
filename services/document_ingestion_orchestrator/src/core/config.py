@@ -8,7 +8,7 @@ class BlobStorageConfig(BaseSettings):
 
     @property
     def upload_url(self)->str:
-        return self.base_url + "uploadFile/"
+        return self.base_url + "uploadFile"
 
 
 class VectorStorageConfig(BaseSettings):

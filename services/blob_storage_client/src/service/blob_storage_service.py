@@ -15,3 +15,11 @@ class BlobStorageService:
         
         url = self._repository.upload(filename=filename, file=file)
         return url
+    
+    def fetch(self, filename:str) -> bytes:
+
+        if not filename:
+            raise ValueError("filename and file required")
+        
+        file = self._repository.fetch(filename)
+        return file

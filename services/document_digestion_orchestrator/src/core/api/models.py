@@ -1,6 +1,5 @@
 from datetime import datetime
 from pydantic import BaseModel
-from fastapi import UploadFile
 
 class FindChunksRequest(BaseModel): 
     text_query: str

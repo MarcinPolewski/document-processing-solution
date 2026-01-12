@@ -1,14 +1,10 @@
-# from core.api.models.add_file import AddFileRequest
-# from auth.token_creation.api.models import LoginRequest
-# from auth.token_creation.api.models import RegisterRequest
 from httpx import AsyncClient
 import pytest
-import io
-from pathlib import Path
-from uuid import uuid4
 
+from uuid import uuid4
 from pydantic import BaseModel
 from pydantic.networks import EmailStr
+
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str 
@@ -27,7 +23,7 @@ class AddFileRequest(BaseModel):
     file_name: str
 
 @pytest.mark.asyncio
-async def test_sending_document_for_processing(base_url: str):
+async def test_searching_for_chunks(base_url: str):
     email = f"test_{uuid4().hex}@email.com"
     username = f"user_{uuid4().hex}"
     password = "securepassword"
@@ -50,7 +46,7 @@ async def test_sending_document_for_processing(base_url: str):
         ) 
 
         response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
-        register_response = response.json()
+        _ = response.json()
 
         # ======= login =======
         login_request = LoginRequest(
@@ -62,30 +58,46 @@ async def test_sending_document_for_processing(base_url: str):
         login_response = response.json()
         auth_token = login_response["token"]
 
-        # ======= file upload =======
+        # # ======= file upload =======
         
-        # Read the test PDF file from the same directory
-        test_file_path = Path(__file__).parent / "test_upload_file.pdf"
+        # # Read the test PDF file from the same directory
+        # test_file_path = Path(__file__).parent / "test_upload_file.pdf"
         
-        with open(test_file_path, "rb") as test_file:
-            test_file_content = test_file.read()
+        # with open(test_file_path, "rb") as test_file:
+        #     test_file_content = test_file.read()
 
-        # Set up headers with authentication
+        # # Set up headers with authentication
+        # file_upload_headers = {
+        #     "X-CSRF-Token": csrf_token,
+        #     "Authorization": f"Bearer {auth_token}"
+        # }
+
+        # # Prepare the multipart form data
+        # files = {
+        #     'file': ('test_upload_file.pdf', test_file_content, 'application/pdf')
+        # }
+        
+        # response = await ac.post("/files/", files=files, headers=file_upload_headers)
+
+        # ======= retrieval of chunks ======
+
         file_upload_headers = {
             "X-CSRF-Token": csrf_token,
             "Authorization": f"Bearer {auth_token}"
         }
 
-        # Prepare the multipart form data
-        files = {
-            'file': ('test_upload_file.pdf', test_file_content, 'application/pdf')
-        }
+        find_request = FindChunksRequest(
+            text_query="Mateusz Wawrzyniak",
+            limit=2,
+            offset=0,
+        )
 
-        response = await ac.post("/files/", files=files, headers=file_upload_headers)
-        
+        response = await ac.post("/files/find-chunks/", headers=file_upload_headers, json=find_request.model_dump())
+
         # ======= assertions =======
         assert response.status_code == 200
-        response_data = response.json()
-        assert "file_id" in response_data
-        assert response_data["file_id"] is not None
 
+        response_data = response.json()
+        print("=====\n")
+        print(response_data["chunks"])
+        print("\n=====")

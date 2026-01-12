@@ -11,7 +11,7 @@ class DoclingConverter(FileConverter):
     def __init__(self, docling_converter: DocumentConverter):
         self._docling_converter = docling_converter
 
-    def convert_to_markdown(self, file: BytesIO) -> str:
-        document_stream = DocumentStream(name="test.pdf", stream=file)
+    def convert_to_markdown(self, file: BytesIO, filename:str) -> str:
+        document_stream = DocumentStream(name=filename, stream=file)
         conversion_result = self._docling_converter.convert(document_stream)
         return conversion_result.document.export_to_markdown()

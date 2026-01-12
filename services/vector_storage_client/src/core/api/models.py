@@ -1,5 +1,4 @@
 from pydantic import BaseModel, ConfigDict
-from fastapi import UploadFile
 from typing import Union
 import numpy as np
 

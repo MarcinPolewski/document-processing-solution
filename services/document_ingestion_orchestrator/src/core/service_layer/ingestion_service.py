@@ -35,8 +35,8 @@ class IngestionService:
         await self._blob_storage_client.upload_file(file_id=file_id, file_name=file_name, file=file)
         logger.debug(f"File of id {file_id} stored in blob storage.")
 
-    async def _store_chunks_to_vector_storage(self, file_id: UUID, file: BytesIO) -> None:
-        markdown_content = self._file_conversion_service.convert_file_to_markdown(file)
+    async def _store_chunks_to_vector_storage(self, file_id: UUID, file: BytesIO, filename:str) -> None:
+        markdown_content = self._file_conversion_service.convert_file_to_markdown(file, filename)
         chunks = self._chunking_service.chunk_document(markdown_content)
         embeddings = self._embedding_service.generate_embeddings_for_chunks(chunks)  # noqa: F841
 
@@ -48,13 +48,13 @@ class IngestionService:
     async def ingest_document(self, file_name: str, file: BytesIO) -> UUID:
         new_file_id = uuid4()
         await self._store_original_document(new_file_id, file_name, file)
-        await self._store_chunks_to_vector_storage(new_file_id, file)
+        await self._store_chunks_to_vector_storage(new_file_id, file, file_name)
         return new_file_id
 
     def start_background_ingestion(self, file_name: str, file: BytesIO) -> UUID:
         """Start ingesting document in the background without waiting for completion"""
         # Create a new task that runs in the background
-        task = asyncio.create_task(
+        asyncio.create_task(
             self.ingest_document(file_name, file)
         )
         # We don't await the task, allowing it to run in the background

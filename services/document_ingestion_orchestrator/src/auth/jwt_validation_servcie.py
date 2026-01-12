@@ -2,11 +2,7 @@ from auth.errors import MissingJwtTokenError
 from auth.models import JwtToken
 from auth.models import AuthenticatedUser
 from auth.config import JwtConfig
-import os
 import jwt
-from datetime import datetime, timezone
-from typing import Dict, Any, Optional
-from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
 
 
 class JwtValidationService:

@@ -1,4 +1,3 @@
-from fastapi.datastructures import UploadFile
 from pydantic import BaseModel 
 
 class AddFileRequest(BaseModel):

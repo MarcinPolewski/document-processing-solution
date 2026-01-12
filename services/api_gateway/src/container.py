@@ -1,15 +1,12 @@
 from core.config import DocumentDigestionServiceConfig
 from core.infrastructure.file_digestion_client.httpx_file_digestion_client import HttpxFileDigestionClient
-from core.infrastructure.file_digestion_client.file_digestion_client import FileDigestionClient
 from auth.token_creation.config import AuthDatabaseConfig
 from auth.token_creation.infrastructure.repositories.user_repository import UserRepositoryFactory
 from contextlib import asynccontextmanager
-from auth.token_creation.infrastructure.repositories.user_repository import UserRepository
 from auth.token_creation.infrastructure.uow.sql_alchemy_uow import SqlAlchemyUnitOfWorkFactory
 from auth.token_creation.service_layer.authentication_service import AuthenticationService
 from auth.token_creation.service_layer.jwt_token_service import JwtCreationService
 from core.config import DocumentIngestionServiceConfig
-from xml.dom.minidom import Document
 from core.infrastructure.file_ingestion_client.http_file_ingestion_client import HttpFileIngestionClient
 from core.service_layer.file_service import FileService
 from auth.token_validation.authorization_context import AuthorizationContext
@@ -21,8 +18,6 @@ from argon2 import PasswordHasher
 
 from dependency_injector import containers, providers
 
-import sqlalchemy
-from sqlalchemy import MetaData
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncEngine
 
 
