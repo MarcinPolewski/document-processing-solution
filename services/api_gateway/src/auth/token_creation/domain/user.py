@@ -1,5 +1,4 @@
 from pydantic.networks import EmailStr
-from pydantic import SecretStr
 from datetime import datetime
 from dataclasses import dataclass
 from typing import Optional

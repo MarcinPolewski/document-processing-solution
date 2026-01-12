@@ -1,6 +1,6 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
-from sqlalchemy import select, func, text
+from sqlalchemy import select
 
 from core.domain.chunk import Chunk
 from datetime import datetime, timezone

@@ -3,7 +3,6 @@ from uuid import UUID
 from core.infrastructure.vector_storage_client.vector_storage_client import VectorStorageClient
 from core.infrastructure.embedding_model.embedding_model import EmbeddingModel
 from core.infrastructure.blob_storage_client.blob_storage_client import BlobStorageClient
-from core.api.models import FindChunksResponse
 
 class DigestionService:
     def __init__(self, blob_storage_client:BlobStorageClient, embedding_model: EmbeddingModel, vector_storage_client: VectorStorageClient):

@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
-class FetchRequest:
+class FetchRequest(BaseModel):
     filename: str
 
-class FetchResponse:
+class FetchResponse(BaseModel):
     file: bytes

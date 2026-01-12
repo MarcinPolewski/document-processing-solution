@@ -54,7 +54,7 @@ class IngestionService:
     def start_background_ingestion(self, file_name: str, file: BytesIO) -> UUID:
         """Start ingesting document in the background without waiting for completion"""
         # Create a new task that runs in the background
-        task = asyncio.create_task(
+        asyncio.create_task(
             self.ingest_document(file_name, file)
         )
         # We don't await the task, allowing it to run in the background
