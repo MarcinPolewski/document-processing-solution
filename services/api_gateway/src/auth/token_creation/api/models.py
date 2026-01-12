@@ -1,5 +1,5 @@
 from pydantic.networks import EmailStr
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 class LoginRequest(BaseModel):

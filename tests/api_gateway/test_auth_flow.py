@@ -1,14 +1,22 @@
-
-from auth.token_creation.api.models import LoginRequest
-from auth.token_creation.api.models import RegisterRequest
 from httpx import AsyncClient
 import pytest
+from pydantic import BaseModel, EmailStr
+from uuid import uuid4
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str 
+
+class RegisterRequest(BaseModel):
+    username: str 
+    password: str
+    email: EmailStr
 
 @pytest.mark.asyncio
 async def test_auth_flow(base_url: str):
-    email = "tester@email.com"
-    password = "tester"
-    username = "tester"
+    email = f"test_{uuid4().hex}@email.com"
+    username = f"user_{uuid4().hex}"
+    password = "securepassword"
 
     csrf_token = None
 

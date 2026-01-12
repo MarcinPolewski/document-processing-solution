@@ -20,11 +20,14 @@ class BlobStorageClientImpl(BlobStorageClient):
         return {"Authorization": f"Bearer {authorized_user.raw_token}"}
 
     async def upload_file(self, file_id: UUID, file_name: str, file: BytesIO) -> None:
+        file.seek(0)
+
         async with httpx.AsyncClient(timeout=self._blob_storage_config.timeout) as client:
             headers = self._prepare_request_heaaders()
             url = self._blob_storage_config.upload_url
-            files = {'file': (file_name, file)}
-            response = await client.post(url, files=files, headers=headers)
+            files = {"file": (file_name, file, "application/octet-stream"),
+                     "filename": (None, file_name)}
+            _ = await client.post(url, files=files, headers=headers)
             # response.raise_for_status()
         
     async def get_file_by_id(self, file_id: UUID):
