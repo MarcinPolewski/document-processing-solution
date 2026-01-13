@@ -11,7 +11,6 @@ from core.api.models import  DocumentDigestionResponse
 
 if TYPE_CHECKING:
     from core.service_layer.ingestion_service import IngestionService
-    from core.api.models import DocumentDigestionRequest
 
 router = APIRouter(tags=["document-ingestion"])
 
@@ -42,7 +41,7 @@ async def ingest_document(
             file_id=str(file_id),
         )
 
-    except Exception as e:
+    except Exception:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, 
             detail="Could not start background document ingestion"

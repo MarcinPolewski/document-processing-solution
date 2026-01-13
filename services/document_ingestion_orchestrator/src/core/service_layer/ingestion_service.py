@@ -38,8 +38,8 @@ class IngestionService:
         await self._blob_storage_client.upload_file(file_id=file_id, file_name=file_name, file=file)
         logger.debug(f"File of id {file_id} stored in blob storage.")
 
-    async def _store_chunks_to_vector_storage(self, file_id: UUID, file: BytesIO) -> None:
-        markdown_content = self._file_conversion_service.convert_file_to_markdown(file)
+    async def _store_chunks_to_vector_storage(self, file_id: UUID, file: BytesIO, filename:str) -> None:
+        markdown_content = self._file_conversion_service.convert_file_to_markdown(file, filename)
         chunks = self._chunking_service.chunk_document(markdown_content)
         embeddings = self._embedding_service.generate_embeddings_for_chunks(chunks)  # noqa: F841
 
@@ -51,7 +51,7 @@ class IngestionService:
     async def ingest_document(self, file_id: UUID, file_name: str, file: BytesIO) -> UUID:
         try:
             await self._store_original_document(file_id, file_name, file)
-            await self._store_chunks_to_vector_storage(file_id, file)
+            await self._store_chunks_to_vector_storage(file_id, file, file_name)
 
             await self._file_metadata_storage_client.update_status(
                 file_id=file_id,

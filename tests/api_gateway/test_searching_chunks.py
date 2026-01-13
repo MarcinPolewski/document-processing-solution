@@ -1,11 +1,10 @@
 from httpx import AsyncClient
 import pytest
-import io
-from pathlib import Path
 
 from uuid import uuid4
 from pydantic import BaseModel
 from pydantic.networks import EmailStr
+
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str 
@@ -47,7 +46,7 @@ async def test_searching_for_chunks(base_url: str):
         ) 
 
         response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
-        register_response = response.json()
+        _ = response.json()
 
         # ======= login =======
         login_request = LoginRequest(

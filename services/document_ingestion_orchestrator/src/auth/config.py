@@ -1,7 +1,5 @@
-from pydantic.fields import Field
 from pydantic_settings.main import SettingsConfigDict
 from pydantic_settings import BaseSettings
-from pydantic import BaseModel
 
 class JwtConfig(BaseSettings):
     public_key: str

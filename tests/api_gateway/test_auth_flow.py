@@ -1,9 +1,17 @@
-
-from auth.token_creation.api.models import LoginRequest
-from auth.token_creation.api.models import RegisterRequest
 from httpx import AsyncClient
 import pytest
 from test_utils import get_csrf_token, register_user, login_user, get_user_id_from_token
+from pydantic import BaseModel, EmailStr
+from uuid import uuid4
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str 
+
+class RegisterRequest(BaseModel):
+    username: str 
+    password: str
+    email: EmailStr
 
 
 @pytest.mark.asyncio

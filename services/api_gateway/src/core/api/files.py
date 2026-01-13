@@ -3,13 +3,11 @@ from fastapi import status
 from core.api.models.find_chunks import FindChunksResponse
 from core.api.models.find_chunks import FindChunksRequest
 from fastapi.exceptions import HTTPException
-from typing import Annotated
 from fastapi import APIRouter, Depends, UploadFile
 from container import Container
 from core.service_layer.file_service import FileService
 from dependency_injector.wiring import Provide, inject
-from io import BytesIO
-from core.api.models.add_file import AddFileResponse, AddFileRequest
+from core.api.models.add_file import AddFileResponse
 from logging import getLogger
 import asyncio
 import uuid

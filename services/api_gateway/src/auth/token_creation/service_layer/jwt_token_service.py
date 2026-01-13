@@ -1,13 +1,8 @@
 
 from auth.token_creation.domain.user import User
-from auth.token_creation.errors import MissingJwtTokenError
-from auth.token_creation.domain.models import JwtToken
-from auth.token_creation.domain.models import AuthenticatedUser
 from auth.token_creation.config import JwtCreationConfig
-import os
 import jwt
 from datetime import datetime, timezone
-from typing import Dict, Any, Optional
 from datetime import timedelta
 
 

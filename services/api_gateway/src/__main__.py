@@ -16,8 +16,7 @@ from auth.token_creation.api.router import router as auth_router
 import uvicorn
 from app_config import AppConfig
 from fastapi import status
-import logging
-from fastapi.middleware.cors import CORSMiddleware
+import logging 
 
 if TYPE_CHECKING:
     from fastapi import Request

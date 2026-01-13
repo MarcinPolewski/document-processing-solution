@@ -8,8 +8,8 @@ class BlobStorageConfig(BaseSettings):
     model_config = SettingsConfigDict(env_file="/run/secrets/blob_storage_connection_config", env_prefix="BLOB_STORAGE_")
 
     @property
-    def upload_url(self) -> str:
-        return self.base_url + "uploadFile/"
+    def upload_url(self)->str:
+        return self.base_url + "uploadFile"
 
 
 class VectorStorageConfig(BaseSettings):
