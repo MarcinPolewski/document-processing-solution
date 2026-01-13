@@ -52,6 +52,16 @@ def app(go_to):
             font-style: italic;
         }
 
+        div[data-testid="stNumberInput"] button svg {
+            fill: black !important;
+            stroke: black !important;
+        }
+
+        div[data-testid="stNumberInput"] button:hover svg {
+            fill: #FF8E81 !important;
+            stroke: #FF8E81 !important;
+        }
+
         </style>
         """,
         unsafe_allow_html=True
@@ -91,7 +101,7 @@ def app(go_to):
 
     with st.form("search_form"):
         query = st.text_input("Search a phrase")
-        limit = st.number_input("Limit", min_value=1, max_value=100, value=10)
+        limit = st.number_input("Number of results", min_value=1, max_value=100, value=10)
         submitted = st.form_submit_button(
             "Search",
             disabled=st.session_state.searching
@@ -126,6 +136,7 @@ def app(go_to):
 
         for idx, chunk in enumerate(st.session_state.search_results, start=1):
             st.markdown(f"**{idx}.** {chunk}")
+            st.divider()
 
     elif submitted:
         st.info("No results found.")

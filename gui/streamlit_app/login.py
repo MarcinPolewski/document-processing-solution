@@ -60,7 +60,13 @@ def app(go_to):
     if "is_logging_in" not in st.session_state:
         st.session_state.is_logging_in = False
 
-    st.title("Login")
+    title_col, close_col = st.columns([10, 2])
+    with title_col:
+        st.title("Login")
+    with close_col:
+        if st.button("Close"):
+            go_to("home")
+            st.rerun()
 
     st.markdown(
         '<hr style="border:none;height:1px;background-color:#FF8E81;margin:20px 0;">',
