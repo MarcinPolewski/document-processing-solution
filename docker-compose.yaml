@@ -27,7 +27,7 @@ services:
       - vector_storage
       - blob_storage_connection_config
       - doc_ingestion_app_config
-      - file_metadata_storage_config
+      - file_metadata_connection_config
       
   document_digestion_orchestrator: 
     build: ./services/document_digestion_orchestrator
@@ -161,15 +161,15 @@ services:
 
   file_metadata_storage_client:
     build: ./services/file_metadata_storage_client
+    ports:
+      - "8003:8000"
     secrets:
+      - file_metadata_storage_app_config
       - file_metadata_env
+      - jwt_validation
     depends_on:
       file_metadata_db:
         condition: service_healthy
-    env_file:
-      - ./.secrets/.env.file_metadata_db_env
-    ports:
-      - "8003:8000"
     restart: unless-stopped
 
   chat_interface: 
@@ -225,8 +225,8 @@ secrets:
     file: ./.secrets/.env.vector_storage_client_app_config
   vector_database_env:
     file: ./.secrets/.env.vector_database_env
-  file_metadata_storage_config:
-    file: ./.secrets/.env.file_metadata_storage
+  file_metadata_storage_app_config:
+    file: ./.secrets/.env.file_metadata_storage_client_app_config
   file_metadata_env:
     file: ./.secrets/.env.file_metadata_db_env
   file_metadata_connection_config:

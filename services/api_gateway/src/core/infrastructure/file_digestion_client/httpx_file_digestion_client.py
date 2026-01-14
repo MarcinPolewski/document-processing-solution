@@ -1,12 +1,12 @@
 
 from auth.token_validation.authorization_context import AuthorizationContext
 from core.config import DocumentDigestionServiceConfig
-from core.errors import IDigestionServiceUnavailableError
+from core.errors import DigestionServiceUnavailableError
 from core.errors import DigestionError
 from core.infrastructure.file_digestion_client.file_digestion_client import FileDigestionClient
 import httpx
 
-from logging import getLogger 
+from logging import getLogger
 
 logger = getLogger(__name__)
 
@@ -44,4 +44,4 @@ class HttpxFileDigestionClient(FileDigestionClient):
             raise DigestionError("Failed to ingest file") from e
         except httpx.HTTPError as e:
             logger.error("Failed to connect to Document Ingestion Service: %s", e)
-            raise IDigestionServiceUnavailableError("Document Ingestion Service is unavailable") from e
+            raise DigestionServiceUnavailableError("Document Ingestion Service is unavailable") from e
