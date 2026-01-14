@@ -55,6 +55,7 @@ class Container(containers.DeclarativeContainer):
         vector_storage_client=vector_store,
         blob_storage_client=blob_storage,
         file_metadata_storage_client=file_metadata_storage,
+        authorization_context=authorization_context,
     )
 
 

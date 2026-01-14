@@ -63,14 +63,8 @@ ADR template: https://github.com/adr/madr/blob/4.0.0/template/adr-template-minim
 - when making an architectural decition, create an ADR(architecutral decition record)
 - use cohesive language(also add to the list;) )
 
-![alt text](image.png)
 
 
-## Prezentacja co mamy
-- eksperyment OCR / konwersje 
-- struktura / architektura 
-- ADR 
-- clean architecture / DDD
-- precommit hooks (mypy, ruff check, ruff format)
-- apka się odpala
-- funkcjonalna konwersja 
+## Architecture
+![Architecture Diagram](documentation/architecture_diagram.png)
+- based on microservices

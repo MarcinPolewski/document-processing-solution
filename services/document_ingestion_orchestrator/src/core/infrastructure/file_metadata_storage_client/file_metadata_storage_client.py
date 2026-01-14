@@ -7,7 +7,6 @@ class FileMetadataStorageClient(ABC):
     async def create_file(
         self,
         file_id: UUID,
-        user_id: str,
         original_filename: str,
         content_type: str | None,
     ) -> None:
