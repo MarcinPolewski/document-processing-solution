@@ -1,7 +1,17 @@
 import jwt
 from httpx import AsyncClient
-from auth.token_creation.api.models import LoginRequest
-from auth.token_creation.api.models import RegisterRequest
+from pydantic import BaseModel, EmailStr
+
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str 
+
+
+class RegisterRequest(BaseModel):
+    username: str 
+    password: str
+    email: EmailStr
 
 
 def get_user_id_from_token(token: str) -> str:

@@ -161,6 +161,8 @@ services:
 
   file_metadata_storage_client:
     build: ./services/file_metadata_storage_client
+    ports:
+      - "8003:8000"
     secrets:
       - file_metadata_storage_app_config
       - file_metadata_env
@@ -168,8 +170,21 @@ services:
     depends_on:
       file_metadata_db:
         condition: service_healthy
+    restart: unless-stopped
+
+  chat_interface: 
+    build:
+      context: ./services/chat_interface
+    container_name: chat_interface
     ports:
-      - "8003:8000"
+      - "3000:3000"
+    secrets:
+      - chat_interface_config
+      - open_ai_config
+      - chainlit_auth_config
+      - api_gateway_service_connection_config
+    depends_on:
+      - api_gateway
     restart: unless-stopped
 
 volumes:
@@ -218,3 +233,11 @@ secrets:
     file: ./.secrets/.env.file_metadata_connection_config
   document_digestion_connection_config:
     file: ./.secrets/.env.document_digestion_connection_config
+  open_ai_config:
+    file: ./.secrets/.env.open_ai_config
+  chat_interface_config:
+    file: ./.secrets/.env.chat_interface_app
+  api_gateway_service_connection_config: 
+    file: ./.secrets/.env.api_gateway_service_connection_config  
+  chainlit_auth_config:
+    file: ./.secrets/.env.chainlit_auth_config
