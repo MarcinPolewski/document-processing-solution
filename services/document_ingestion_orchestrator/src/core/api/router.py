@@ -8,10 +8,12 @@ from fastapi import APIRouter, Depends, status
 from dependency_injector.wiring import inject, Provide
 from container import Container
 from core.api.models import  DocumentDigestionResponse
+from logging import getLogger
 
 if TYPE_CHECKING:
     from core.service_layer.ingestion_service import IngestionService
 
+logger = getLogger(__name__)
 router = APIRouter(tags=["document-ingestion"])
 
 
@@ -27,8 +29,8 @@ async def ingest_document(
         file_name = file.filename
         content_type = file.content_type
 
-        if not file_name:
-            raise HTTPException(status_code=400, detail="File name is required")
+        if not file_name or content_type is None:
+            raise HTTPException(status_code=400, detail="File name and content type are required")
 
         file_id = service.start_background_ingestion(
             file_name=file_name,
@@ -41,7 +43,9 @@ async def ingest_document(
             file_id=str(file_id),
         )
 
-    except Exception:
+    except Exception as e:
+        logger.error("Error while ingesting document: %s", e)
+
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, 
             detail="Could not start background document ingestion"
