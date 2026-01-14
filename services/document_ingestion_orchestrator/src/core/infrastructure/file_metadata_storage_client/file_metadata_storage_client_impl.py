@@ -20,10 +20,10 @@ class FileMetadataStorageClientImpl(FileMetadataStorageClient):
         return {"Authorization": f"Bearer {user.raw_token}"}
 
     async def create_file(self, file_id: UUID, original_filename: str, content_type: str | None):
-        logger.info(f"post url: {self._client.base_url}/files/")
+        logger.info(f"post url: {self._client.service_url}/files/")
         async with httpx.AsyncClient() as client:
             await client.post(
-                f"{self._client.base_url}/files/",
+                f"{self._client.service_url}/files/",
                 headers=self._headers(),
                 json={
                     "id": str(file_id),
@@ -36,10 +36,10 @@ class FileMetadataStorageClientImpl(FileMetadataStorageClient):
             )
 
     async def update_status(self, file_id: UUID, status: str):
-        logger.info(f"patch url: {self._client.base_url}/files/status/{file_id}")
+        logger.info(f"patch url: {self._client.service_url}/files/status/{file_id}")
         async with httpx.AsyncClient() as client:
             await client.patch(
-                f"{self._client.base_url}/files/status/{file_id}",
+                f"{self._client.service_url}/files/status/{file_id}",
                 headers=self._headers(),
                 params={"status": status},
             )

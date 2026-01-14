@@ -28,10 +28,10 @@ class VectorStorageConfig(BaseSettings):
 
 
 class FileMetadataStorageConfig(BaseSettings):
-    base_url: str = "filemetadatastorage/upload"
+    service_url: str
     timeout: int = 30
 
     model_config = SettingsConfigDict(
-        env_file="/run/secrets/file_metadata_storage_config",
-        env_prefix="FILE_METADATA_STORAGE_"
+        env_file="/run/secrets/file_metadata_connection_config",
+        env_prefix="FILE_METADATA_"
     )
