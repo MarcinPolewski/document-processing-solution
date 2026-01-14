@@ -8,22 +8,28 @@ from uuid import uuid4
 
 from pydantic import BaseModel
 from pydantic.networks import EmailStr
+
+
 class LoginRequest(BaseModel):
     email: EmailStr
-    password: str 
+    password: str
+
 
 class RegisterRequest(BaseModel):
-    username: str 
+    username: str
     password: str
     email: EmailStr
 
+
 class FindChunksRequest(BaseModel):
-    text_query: str 
-    limit: int 
+    text_query: str
+    limit: int
     offset: int
+
 
 class AddFileRequest(BaseModel):
     file_name: str
+
 
 @pytest.mark.asyncio
 async def test_sending_document_for_processing(base_url: str):
@@ -46,7 +52,7 @@ async def test_sending_document_for_processing(base_url: str):
             username=username,
             email=email,
             password=password
-        ) 
+        )
 
         response = await ac.post("/auth/register", json=register_request.dict(), headers=headers)
         _ = response.json()
@@ -55,17 +61,17 @@ async def test_sending_document_for_processing(base_url: str):
         login_request = LoginRequest(
             email=email,
             password=password
-        ) 
+        )
 
         response = await ac.post("/auth/login", json=login_request.dict(), headers=headers)
         login_response = response.json()
         auth_token = login_response["token"]
 
         # ======= file upload =======
-        
+
         # Read the test PDF file from the same directory
         test_file_path = Path(__file__).parent / "test_upload_file.pdf"
-        
+
         with open(test_file_path, "rb") as test_file:
             test_file_content = test_file.read()
 
@@ -81,10 +87,9 @@ async def test_sending_document_for_processing(base_url: str):
         }
 
         response = await ac.post("/files/", files=files, headers=file_upload_headers)
-        
+
         # ======= assertions =======
         assert response.status_code == 200
         response_data = response.json()
         assert "file_id" in response_data
         assert response_data["file_id"] is not None
-

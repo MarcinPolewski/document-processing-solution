@@ -1,8 +1,9 @@
 from __future__ import annotations
 from core.infrastructure.vector_storage_client.vector_storage_client import VectorStorageClient
 from core.infrastructure.blob_storage_client.blob_storage_client import BlobStorageClient
+from core.infrastructure.file_metadata_storage_client.file_metadata_storage_client import FileMetadataStorageClient
 from typing import TYPE_CHECKING
-from uuid import  uuid4
+from uuid import uuid4
 from logging import getLogger
 import asyncio
 
@@ -24,14 +25,16 @@ class IngestionService:
         embedding_service: EmbeddingService,
         blob_storage_client: BlobStorageClient,
         vector_storage_client: VectorStorageClient,
+        file_metadata_storage_client: FileMetadataStorageClient,
     ) -> None:
         self._chunking_service = chunking_service
         self._embedding_service = embedding_service
         self._file_conversion_service = conversion_service
         self._blob_storage_client = blob_storage_client
         self._vector_storage_client = vector_storage_client
+        self._file_metadata_storage_client = file_metadata_storage_client
 
-    async def _store_original_document(self,file_id: UUID, file_name: str, file: BytesIO) -> None:
+    async def _store_original_document(self, file_id: UUID, file_name: str, file: BytesIO) -> None:
         await self._blob_storage_client.upload_file(file_id=file_id, file_name=file_name, file=file)
         logger.debug(f"File of id {file_id} stored in blob storage.")
 
@@ -45,24 +48,43 @@ class IngestionService:
 
         logger.debug(f"Chunks for file id {file_id} stored in vector storage.")
 
-    async def ingest_document(self, file_name: str, file: BytesIO) -> UUID:
-        new_file_id = uuid4()
-        await self._store_original_document(new_file_id, file_name, file)
-        await self._store_chunks_to_vector_storage(new_file_id, file, file_name)
-        return new_file_id
+    async def ingest_document(self, file_id: UUID, file_name: str, file: BytesIO) -> UUID:
+        try:
+            await self._store_original_document(file_id, file_name, file)
+            await self._store_chunks_to_vector_storage(file_id, file, file_name)
 
-    def start_background_ingestion(self, file_name: str, file: BytesIO) -> UUID:
-        """Start ingesting document in the background without waiting for completion"""
-        # Create a new task that runs in the background
-        asyncio.create_task(
-            self.ingest_document(file_name, file)
-        )
-        # We don't await the task, allowing it to run in the background
-        logger.info(f"Started background ingestion for file {file_name}")
-        
-        # Since we can't get the file_id from the background task immediately,
-        # we generate one here for immediate response
-        file_id = uuid4()
+            await self._file_metadata_storage_client.update_status(
+                file_id=file_id,
+                status="COMPLETED",
+            )
+
+            logger.info(f"Ingestion completed for file {file_id}")
+
+        except Exception:
+            logger.exception(f"Ingestion failed for file {file_id}")
+            await self._file_metadata_storage_client.update_status(
+                file_id=file_id,
+                status="FAILED",
+            )
+            raise
+
         return file_id
 
-      
+    def start_background_ingestion(self, file_name: str, file: BytesIO, content_type: str) -> UUID:
+        """Start ingesting document in the background without waiting for completion"""
+        file_id = uuid4()
+
+        asyncio.create_task(
+            self._file_metadata_storage_client.create_file(
+                file_id=file_id,
+                original_filename=file_name,
+                content_type=content_type
+            )
+        )
+
+        _ = asyncio.create_task(
+            self.ingest_document(file_id, file_name, file)
+        )
+
+        logger.info(f"Started background ingestion for file {file_name} with id {file_id}")
+        return file_id

@@ -1,7 +1,10 @@
 from core.config import VectorStorageConfig
 from core.config import BlobStorageConfig
+from core.config import FileMetadataStorageConfig
 from core.infrastructure.blob_storage_client.blob_storage_client_impl import BlobStorageClientImpl
 from core.infrastructure.vector_storage_client.vector_storage_client_impl import VectorStorageClientImpl
+from core.infrastructure.file_metadata_storage_client.file_metadata_storage_client_impl import (
+    FileMetadataStorageClientImpl)
 from dependency_injector import containers, providers
 from core.service_layer.ingestion_service import IngestionService
 from core.service_layer.conversion_service import ConversionService
@@ -18,18 +21,21 @@ from auth.config import JwtConfig
 from auth.authorization_context import AuthorizationContext
 from app_config import AppConfig
 
+
 class Container(containers.DeclarativeContainer):
     # JWT Token Service
     app_config = providers.Singleton(AppConfig)
     jwt_config = providers.Singleton(JwtConfig)
     blob_storage_client = providers.Singleton(BlobStorageConfig)
     vector_storage_client_config = providers.Singleton(VectorStorageConfig)
+    file_metadata_storage_client = providers.Singleton(FileMetadataStorageConfig)
 
     authorization_context = providers.Singleton(AuthorizationContext)
     jwt_validation_service = providers.Singleton(JwtValidationService, jwt_config=jwt_config)
-    
+
     vector_store = providers.Singleton(VectorStorageClientImpl, vector_storage_client_config=vector_storage_client_config, authorization_context=authorization_context)
     blob_storage = providers.Singleton(BlobStorageClientImpl, blob_storage_client=blob_storage_client, authorization_context=authorization_context)
+    file_metadata_storage = providers.Singleton(FileMetadataStorageClientImpl, file_metadata_storage_client=file_metadata_storage_client, authorization_context=authorization_context)
 
     docling = providers.Singleton(DocumentConverter)
     docling_file_converter = providers.Singleton(DoclingConverter, docling_converter=docling)
@@ -48,6 +54,7 @@ class Container(containers.DeclarativeContainer):
         embedding_service=embedding_service,
         vector_storage_client=vector_store,
         blob_storage_client=blob_storage,
+        file_metadata_storage_client=file_metadata_storage,
     )
 
 

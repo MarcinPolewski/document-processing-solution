@@ -10,9 +10,12 @@ services:
       - jwt_creation
       - jwt_validation
       - document_ingestion_connection_config
+      - file_metadata_connection_config
       - document_digestion_connection_config
     depends_on:
       auth_db:
+        condition: service_healthy
+      file_metadata_db:
         condition: service_healthy
 
   document_ingestion_orchestrator: 
@@ -24,6 +27,7 @@ services:
       - vector_storage
       - blob_storage_connection_config
       - doc_ingestion_app_config
+      - file_metadata_storage_config
       
   document_digestion_orchestrator: 
     build: ./services/document_digestion_orchestrator
@@ -54,7 +58,6 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
-
   vect_db:
     # Postgres with pgvector extension preinstalled
     image: pgvector/pgvector:0.8.1-pg16
@@ -126,6 +129,48 @@ services:
     depends_on:
       - vect_db
     restart: unless-stopped
+  
+  gui:
+    build: ./gui/streamlit_app
+    container_name: streamlit-gui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api_gateway
+    restart: unless-stopped
+
+  file_metadata_db:
+    build: ./services/file_metadata_db
+    restart: unless-stopped
+    secrets:
+      - db_user_password
+      - db_user_login
+    environment:
+      POSTGRES_USER_FILE: /run/secrets/db_user_login
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_user_password
+      POSTGRES_DB: file_metadata_db
+    volumes:
+      - file_metadata_db_data:/var/lib/postgresql/data
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $(cat /run/secrets/db_user_login) -d file_metadata_db"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  file_metadata_storage_client:
+    build: ./services/file_metadata_storage_client
+    secrets:
+      - file_metadata_env
+    depends_on:
+      file_metadata_db:
+        condition: service_healthy
+    env_file:
+      - ./.secrets/.env.file_metadata_db_env
+    ports:
+      - "8003:8000"
+    restart: unless-stopped
 
   chat_interface: 
     build:
@@ -147,6 +192,7 @@ volumes:
   db_data:
   vector_db_data:
   auth_db_data:
+  file_metadata_db_data:
 
 secrets: 
   db_user_password:
@@ -179,6 +225,12 @@ secrets:
     file: ./.secrets/.env.vector_storage_client_app_config
   vector_database_env:
     file: ./.secrets/.env.vector_database_env
+  file_metadata_storage_config:
+    file: ./.secrets/.env.file_metadata_storage
+  file_metadata_env:
+    file: ./.secrets/.env.file_metadata_db_env
+  file_metadata_connection_config:
+    file: ./.secrets/.env.file_metadata_connection_config
   document_digestion_connection_config:
     file: ./.secrets/.env.document_digestion_connection_config
   open_ai_config:

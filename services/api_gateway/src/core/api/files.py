@@ -32,16 +32,24 @@ async def add_file(
 
         # Generate file_id immediately
         file_id = str(uuid.uuid4())
-        
+
         # Start processing in background
         asyncio.create_task(file_service.process_file_in_background(file_content, file_name, file_id))
-        
+
         # Return response immediately
         return AddFileResponse(file_id=file_id)
     except Exception as e:
         logger.error("Error while adding file: %s", e)
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
 
+
+@router.get("/{user_id}")
+@inject
+async def get_user_files(
+    user_id: str,
+    file_service: FileService = Depends(Provide[Container.file_service]),
+):
+    return await file_service.get_user_files(user_id)
 
 
 @router.post("/find-chunks/")
@@ -50,10 +58,10 @@ async def find_chunks_by_text(
     find_request: FindChunksRequest,
     file_service: FileService = Depends(Provide[Container.file_service]),
 ) -> FindChunksResponse:
-    try: 
+    try:
         chunks: list[str] = await file_service.find_chunks_by_text(**find_request.model_dump())
         return FindChunksResponse(
-            chunks = chunks,
+            chunks=chunks,
             limit=find_request.limit,
             offset=find_request.offset
         )
