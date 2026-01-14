@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from domain.file_metadata import FileMetadata
+from core.domain.file_metadata import FileMetadata
 import uuid
 
 

@@ -1,6 +1,6 @@
-from domain.generic_file_metadata_storage_client import GenericFileMetadataStorageClient
-from domain.file_metadata import FileMetadata
-from infrastructure.file_metadata_model import FileMetadataORM
+from core.domain.generic_file_metadata_storage_client import GenericFileMetadataStorageClient
+from core.domain.file_metadata import FileMetadata
+from core.infrastructure.file_metadata_model import FileMetadataORM
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.future import select

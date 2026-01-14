@@ -1,6 +1,6 @@
 from typing import List
-from domain.file_metadata import FileMetadata
-from infrastructure.file_metadata_storage_client import FileMetadataStorageClient
+from core.domain.file_metadata import FileMetadata
+from core.infrastructure.file_metadata_storage_client import FileMetadataStorageClient
 import uuid
 from datetime import datetime
 
