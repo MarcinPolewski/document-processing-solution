@@ -1,4 +1,5 @@
 from __future__ import annotations
+from io import BytesIO
 from fastapi import status
 from core.api.models.find_chunks import FindChunksResponse
 from core.api.models.find_chunks import FindChunksRequest
@@ -9,8 +10,6 @@ from core.service_layer.file_service import FileService
 from dependency_injector.wiring import Provide, inject
 from core.api.models.add_file import AddFileResponse
 from logging import getLogger
-import asyncio
-import uuid
 
 logger = getLogger(__name__)
 
@@ -30,13 +29,8 @@ async def add_file(
         if not file_name:
             raise HTTPException(status_code=400, detail="File name is required")
 
-        # Generate file_id immediately
-        file_id = str(uuid.uuid4())
+        file_id = await file_service.ingest_file(file=BytesIO(file_content), file_name=file_name)
 
-        # Start processing in background
-        asyncio.create_task(file_service.process_file_in_background(file_content, file_name, file_id))
-
-        # Return response immediately
         return AddFileResponse(file_id=file_id)
     except Exception as e:
         logger.error("Error while adding file: %s", e)

@@ -8,6 +8,7 @@ from logging import getLogger
 import asyncio
 
 if TYPE_CHECKING:
+    from auth.authorization_context import AuthorizationContext
     from io import BytesIO
     from core.service_layer.conversion_service import ConversionService
     from core.service_layer.chunking_service import ChunkingService
@@ -20,6 +21,7 @@ logger = getLogger(__name__)
 class IngestionService:
     def __init__(
         self,
+        authorization_context: AuthorizationContext,
         conversion_service: ConversionService,
         chunking_service: ChunkingService,
         embedding_service: EmbeddingService,
@@ -33,6 +35,7 @@ class IngestionService:
         self._blob_storage_client = blob_storage_client
         self._vector_storage_client = vector_storage_client
         self._file_metadata_storage_client = file_metadata_storage_client
+        self._authorization_context = authorization_context
 
     async def _store_original_document(self, file_id: UUID, file_name: str, file: BytesIO) -> None:
         await self._blob_storage_client.upload_file(file_id=file_id, file_name=file_name, file=file)
@@ -74,11 +77,15 @@ class IngestionService:
         """Start ingesting document in the background without waiting for completion"""
         file_id = uuid4()
 
+        current_user = self._authorization_context.get_authorized_user()
+
+
         asyncio.create_task(
             self._file_metadata_storage_client.create_file(
                 file_id=file_id,
                 original_filename=file_name,
-                content_type=content_type
+                content_type=content_type,
+                user_id=current_user.user_id
             )
         )
 

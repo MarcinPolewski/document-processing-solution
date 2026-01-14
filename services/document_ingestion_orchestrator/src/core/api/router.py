@@ -27,8 +27,8 @@ async def ingest_document(
         file_name = file.filename
         content_type = file.content_type
 
-        if not file_name:
-            raise HTTPException(status_code=400, detail="File name is required")
+        if not file_name or content_type is None:
+            raise HTTPException(status_code=400, detail="File name and content type are required")
 
         file_id = service.start_background_ingestion(
             file_name=file_name,
