@@ -8,10 +8,12 @@ from fastapi import APIRouter, Depends, status
 from dependency_injector.wiring import inject, Provide
 from container import Container
 from core.api.models import  DocumentDigestionResponse
+from logging import getLogger
 
 if TYPE_CHECKING:
     from core.service_layer.ingestion_service import IngestionService
 
+logger = getLogger(__name__)
 router = APIRouter(tags=["document-ingestion"])
 
 
@@ -41,7 +43,9 @@ async def ingest_document(
             file_id=str(file_id),
         )
 
-    except Exception:
+    except Exception as e:
+        logger.error("Error while ingesting document: %s", e)
+
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, 
             detail="Could not start background document ingestion"

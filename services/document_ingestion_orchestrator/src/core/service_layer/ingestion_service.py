@@ -77,15 +77,11 @@ class IngestionService:
         """Start ingesting document in the background without waiting for completion"""
         file_id = uuid4()
 
-        current_user = self._authorization_context.get_authorized_user()
-
-
         asyncio.create_task(
             self._file_metadata_storage_client.create_file(
                 file_id=file_id,
                 original_filename=file_name,
                 content_type=content_type,
-                user_id=current_user.user_id
             )
         )
 

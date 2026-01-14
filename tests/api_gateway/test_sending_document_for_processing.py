@@ -7,18 +7,17 @@ from pathlib import Path
 from uuid import uuid4
 
 from pydantic import BaseModel
-from pydantic.networks import EmailStr
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    email: str
     password: str
 
 
 class RegisterRequest(BaseModel):
     username: str
     password: str
-    email: EmailStr
+    email: str
 
 
 class FindChunksRequest(BaseModel):
